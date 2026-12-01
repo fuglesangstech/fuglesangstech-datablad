@@ -1,11 +1,8 @@
-# Datablad-synk 2026-11-27
+# Datablad-synk 2026-12-01
 
-STATUS: MÅ SJEKKES – 3 problem(er), se under
+STATUS: MÅ SJEKKES – 2 problem(er), se under
 
-Kontrollert: 606 datablad. Uendret: 603. Nye: 0. Endret: 1. Borte hos leverandør: 2. Feil: 0.
-
-## Endret hos leverandør (kopien er erstattet) (1)
-- le/datablad/sds/LE-2001-NO-EGHS.pdf
+Kontrollert: 606 datablad. Uendret: 604. Nye: 0. Endret: 0. Borte hos leverandør: 2. Feil: 0.
 
 ## Borte hos leverandør (gammel kopi beholdt – bør sjekkes) (2)
 - chesterton/datablad/Lubricants/PDS_274(E)_NO_04-2018.pdf (404)
@@ -34,7 +31,7 @@ Kontrollert: 43 datablad. Uendret: 43. Nye: 0. Endret: 0. Borte hos Perma: 0. Fe
 Kontrollert: 129 norske SDS og 43 PDS. Uendret: 172. Nye: 0. Endret: 0. Borte: 0. Feil: 0.
 
 ## Chesterton-litteratur
-Dokumenter hos Chesterton: 1345. Koblet til våre produkter: 152. Generelle: 9.
+Dokumenter hos Chesterton: 1337. Koblet til våre produkter: 152. Generelle: 9.
 
 ## Dokumentutvalg (Perma-Tec, Vickers, LE, Royal Purple/BioMax, artikler)
 Dokumenter: 126 (Perma 51, Vickers 21, LE 32, Royal Purple/BioMax 20, artikler 2).
@@ -43,7 +40,4 @@ Dokumenter: 126 (Perma 51, Vickers 21, LE 32, Royal Purple/BioMax 20, artikler 2
 Produkter: 528. SDS: 711. PDS: 543. Sertifikater og bruksanvisninger: 310. Ressurser (/ressurser): 218.
 
 ## Lenkesjekk av fuglesangstech.no
-Sider: 36. Lenker og bilder sjekket: 806. Filer i GitHub sjekket: 1372. Døde lenker: 1. Manglende filer i GitHub: 0. Sider som ikke svarer: 0.
-
-### Døde lenker og bilder (må rettes) (1)
-- https://produkter.fuglesangstech.no/le-1233/ – HTTP 404 – brukt på: /produkter
+Sider: 36. Lenker og bilder sjekket: 806. Filer i GitHub sjekket: 1372. Døde lenker: 0. Manglende filer i GitHub: 0. Sider som ikke svarer: 0. Alt OK.
