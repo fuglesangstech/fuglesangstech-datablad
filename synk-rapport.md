@@ -1,10 +1,11 @@
-# Datablad-synk 2026-12-01
+# Datablad-synk 2026-12-02
 
-STATUS: MÅ SJEKKES – 2 problem(er), se under
+STATUS: MÅ SJEKKES – 3 problem(er), se under
 
-Kontrollert: 606 datablad. Uendret: 604. Nye: 0. Endret: 0. Borte hos leverandør: 2. Feil: 0.
+Kontrollert: 606 datablad. Uendret: 603. Nye: 0. Endret: 0. Borte hos leverandør: 3. Feil: 0.
 
-## Borte hos leverandør (gammel kopi beholdt – bør sjekkes) (2)
+## Borte hos leverandør (gammel kopi beholdt – bør sjekkes) (3)
+- chesterton/datablad/Lubricants/EN350897_650_AML_PDS.pdf (404)
 - chesterton/datablad/Lubricants/PDS_274(E)_NO_04-2018.pdf (404)
 - chesterton/datablad/ARC/PDS_S3_EN.pdf (404)
 
@@ -31,7 +32,7 @@ Kontrollert: 43 datablad. Uendret: 43. Nye: 0. Endret: 0. Borte hos Perma: 0. Fe
 Kontrollert: 129 norske SDS og 43 PDS. Uendret: 172. Nye: 0. Endret: 0. Borte: 0. Feil: 0.
 
 ## Chesterton-litteratur
-Dokumenter hos Chesterton: 1337. Koblet til våre produkter: 152. Generelle: 9.
+Dokumenter hos Chesterton: 1336. Koblet til våre produkter: 152. Generelle: 9.
 
 ## Dokumentutvalg (Perma-Tec, Vickers, LE, Royal Purple/BioMax, artikler)
 Dokumenter: 126 (Perma 51, Vickers 21, LE 32, Royal Purple/BioMax 20, artikler 2).

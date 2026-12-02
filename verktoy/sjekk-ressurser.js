@@ -15,7 +15,7 @@
 const SITE = 'https://www.fuglesangstech.no';
 const GH = 'https://datablad.fuglesangstech.no/';
 const UA = { 'User-Agent': 'Mozilla/5.0 (Fuglesangs Tech ressurskontroll)' };
-const TILLATT = /^https:\/\/(www\.fuglesangstech\.no|fuglesangstech\.github\.io|raw\.githubusercontent\.com)\//;
+const TILLATT = /^https:\/\/(www\.fuglesangstech\.no|fuglesangstech\.github\.io|datablad\.fuglesangstech\.no|raw\.githubusercontent\.com)\//;
 
 // Dokumenter som med vilje ikke har et produkt i katalogen
 const FORVENTET = [
