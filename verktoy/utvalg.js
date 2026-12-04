@@ -279,6 +279,8 @@ async function run(root) {
   // Egne tillegg – og fjern leverandørens utgave når vi har en egen (f.eks. norsk)
   for (const e of egne) {
     if (e.erstatter) for (let i = out.length - 1; i >= 0; i--) if (out[i].lev === e.lev && fil(out[i].url).startsWith(e.erstatter)) out.splice(i, 1);
+    // Egne oppføringer går foran en automatisk funnet artikkel med samme lenke (f.eks. for å koble den til produkter)
+    for (let i = out.length - 1; i >= 0; i--) if (out[i].url === e.url) out.splice(i, 1);
     const d = { lev: e.lev, navn: e.navn, sprak: e.sprak || 'NO', url: e.url, type: e.type, egen: true };
     if (e.produkter) d.produkter = e.produkter;
     out.push(d);

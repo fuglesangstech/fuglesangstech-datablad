@@ -9,6 +9,14 @@
    "url": "https://datablad.fuglesangstech.no/perma/brosjyrer/perma-star-produktserie-no.pdf",
    "produkter": "^perma STAR",
    "erstatter": "perma_Flyer_STAR_PRODUCT_LINE"
+  },
+  {
+   "lev": "Fuglesangs Tech",
+   "navn": "Overhaling av drivsystem for grindrenser ved vannkraftverk",
+   "type": "case",
+   "sprak": "NO",
+   "url": "https://www.fuglesangstech.no/artikler/overhaling-grindrenser-vannkraftverk",
+   "produkter": "[Ee]co[Ss]ure HSE"
   }
  ]
 }
