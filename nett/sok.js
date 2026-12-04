@@ -15,30 +15,30 @@
   var CFG = window.FT_SOK || {}, WWW = CFG.www || '';
   function abs(u) { return /^https?:/.test(u) ? u : WWW + u; }
   function prodHref(p) { return p.href ? p.href : CFG.produkt ? CFG.produkt.replace('{id}', encodeURIComponent(p.id)) : WWW + KAT + '#' + encodeURIComponent(p.id); }
-  var KAT = '/produkter', KEY = 'ftSok:v5', TTL = 30 * 60 * 1000;   // produktlisten fra /produkter hentes på nytt etter 30 minutter
+  var KAT = '/produkter', KEY = 'ftSok:v6', TTL = 30 * 60 * 1000;   // produktlisten fra /produkter hentes på nytt etter 30 minutter
   // [navn, adresse, søkeord, undertekst, ikon]
   var PAGES = [
     ['Tjenester', '/tjenester', 'service prøvetaking oljeanalyse kurs', 'Service, oljeanalyse og kurs', 'i:wrench'],
-    ['Prøvetaking og oljeanalyse', '/tjeneste-prvetaking', 'oljeprøve laboratorium analyse brukt olje bakterier', 'Analyse i eget oljelaboratorium', 'i:flask'],
+    ['Prøvetaking og oljeanalyse', '/tjeneste-oljeanalyse', 'oljeprøve laboratorium analyse brukt olje bakterier', 'Analyse i eget oljelaboratorium', 'i:flask'],
     ['Service og vedlikehold', '/tjeneste-service', 'verksted reparasjon hydraulikk pumpe', 'Hos dere eller på verkstedet i Oslo', 'i:gear'],
     ['Kurs', '/tjeneste-kurs', 'opplæring maskinhelse tilstandskontroll mikrobiell vekst', 'Maskinhelse og smøremidler, tilstandskontroll og mikrobiell vekst i olje', 'i:cap'],
     ['Kurs i tilstandskontroll', '/tjeneste-kurs-tilstandskontroll', 'kurs opplæring tilstandsovervåking vedlikehold havari', 'Oppdag slitasje og feil før havari', 'i:cap'],
     ['Kurs i mikrobiell vekst i olje', '/tjeneste-kurs-mikrobiell-vekst', 'kurs opplæring bakterier sopp bakterievekst hydraulikk', 'Bakterier og sopp i olje – forebygging og behandling', 'i:cap'],
     ['Leverandører', '/leverandorer', 'eneleverandør merker', 'Merkene vi leverer', 'i:truck'],
-    ['Chesterton', '/chesterton-1', 'arc belegg', 'Smøremidler, vedlikehold og ARC-belegg', 'i:tag'],
-    ['Lubrication Engineers (LE)', '/le-about', 'le', 'Høyytelsesoljer og fett', 'i:tag'],
+    ['Chesterton', '/chesterton', 'arc belegg', 'Smøremidler, vedlikehold og ARC-belegg', 'i:tag'],
+    ['Lubrication Engineers (LE)', '/lubrication-engineers', 'le', 'Høyytelsesoljer og fett', 'i:tag'],
     ['UTB', '/utb', 'bil motorolje', 'Smøremidler og kjølevæsker', 'i:tag'],
     ['Finn olje til bilen – søk på bilskilt', '/finn-olje-til-bilen', 'bilskilt regnummer registreringsnummer bil nummersøk skiltsøk olje til bil', 'Anbefalte UTB-produkter til bilen', 'i:car'],
     ['Royal Purple Industrial', '/royal-purple-industrial', 'syntetisk', 'Syntetiske industrismøremidler', 'i:tag'],
     ['Vickers Oils', '/vickers-oils', 'miljø eal biologisk nedbrytbar', 'Miljøtilpassede smøremidler', 'i:tag'],
     ['Perma-Tec', '/perma-tec', 'automatisk smøring smørekopp', 'Automatiske smøresystemer', 'i:tag'],
-    ['Chesterton ARC-belegg', '/vi-satser-p-belegg', 'belegg komposittbelegg', 'Komposittbelegg for industrien', 'i:shield'],
+    ['Chesterton ARC-belegg', '/arc-belegg', 'belegg komposittbelegg', 'Komposittbelegg for industrien', 'i:shield'],
     ['Artikler', '/artikler', 'fagartikler', 'Fagstoff om smøring og hydraulikk', 'i:news'],
     ['Overhaling av grindrenser ved vannkraftverk', '/artikkel-overhaling-av-drivsystemet-til-en-grindrenser', 'artikkel case kundecase referanse grindrenser vannkraft vannkraftverk kraftverk å energi hydraulikkpumpe stempelpumpe dieseltenning kavitasjon varmgang lager bakterievekst ecosure hse miljøolje overhaling', 'Kundecase: hydraulikk, dieseltenning og bakterievekst', 'i:news'],
     ['Bakterievekst i hydraulikksystemer', '/artikler/bakterievekst-i-hydraulikksystemer', 'artikkel bakterier bakterievekst sopp mikrobiell vekst hydraulikkolje slam biofilm', 'Fagartikkel om mikrobiell vekst i hydraulikkolje', 'i:news'],
     ['Stoffkartotek: slik holder du sikkerhetsdatabladene i orden', '/artikler/stoffkartotek-sikkerhetsdatablad', 'artikkel stoffkartotek sikkerhetsdatablad sds hms kjemikalier', 'Fagartikkel om stoffkartotek og SDS', 'i:news'],
     ['Om oss', '/om-oss', 'fuglesangs tech historie', 'Smøremidler siden 1982', 'i:info'],
-    ['Våre ansatte', '/vre-ansatte', 'kontaktpersoner ansatte', 'Fagfolk med direkte kontaktinfo', 'i:users'],
+    ['Våre ansatte', '/ansatte', 'kontaktpersoner ansatte', 'Fagfolk med direkte kontaktinfo', 'i:users'],
     ['Kontakt oss', '/kontakt-oss', 'telefon adresse e-post åpningstider', 'Telefon 22 54 20 00 · Caspar Storms vei 21', 'i:phone'],
     ['Datablad og sertifikater', '/datablad', 'sikkerhetsdatablad sds pds produktdatablad stoffkartotek hms sertifikat sertifikater godkjenning nsf h1 ce halal kosher bruksanvisning installasjonsveiledning dokumenter', 'Datablad, sertifikater og bruksanvisninger per produkt', 'i:request'],
     ['Ressurser', '/ressurser', 'ressurser brosjyre brosjyrer katalog kataloger produktkatalog case casestudie case-studier referanser teknisk veiledning techni-tip litteratur fagstoff', 'Kataloger, brosjyrer, case-studier og tekniske veiledninger', 'i:news'],
