@@ -15,7 +15,7 @@
   var CFG = window.FT_SOK || {}, WWW = CFG.www || '';
   function abs(u) { return /^https?:/.test(u) ? u : WWW + u; }
   function prodHref(p) { return p.href ? p.href : CFG.produkt ? CFG.produkt.replace('{id}', encodeURIComponent(p.id)) : WWW + KAT + '#' + encodeURIComponent(p.id); }
-  var KAT = '/produkter', KEY = 'ftSok:v4', TTL = 30 * 60 * 1000;   // produktlisten fra /produkter hentes på nytt etter 30 minutter
+  var KAT = '/produkter', KEY = 'ftSok:v5', TTL = 30 * 60 * 1000;   // produktlisten fra /produkter hentes på nytt etter 30 minutter
   // [navn, adresse, søkeord, undertekst, ikon]
   var PAGES = [
     ['Tjenester', '/tjenester', 'service prøvetaking oljeanalyse kurs', 'Service, oljeanalyse og kurs', 'i:wrench'],
@@ -34,6 +34,9 @@
     ['Perma-Tec', '/perma-tec', 'automatisk smøring smørekopp', 'Automatiske smøresystemer', 'i:tag'],
     ['Chesterton ARC-belegg', '/vi-satser-p-belegg', 'belegg komposittbelegg', 'Komposittbelegg for industrien', 'i:shield'],
     ['Artikler', '/artikler', 'fagartikler', 'Fagstoff om smøring og hydraulikk', 'i:news'],
+    ['Overhaling av grindrenser ved vannkraftverk', '/artikkel-overhaling-av-drivsystemet-til-en-grindrenser', 'artikkel case kundecase referanse grindrenser vannkraft vannkraftverk kraftverk å energi hydraulikkpumpe stempelpumpe dieseltenning kavitasjon varmgang lager bakterievekst ecosure hse miljøolje overhaling', 'Kundecase: hydraulikk, dieseltenning og bakterievekst', 'i:news'],
+    ['Bakterievekst i hydraulikksystemer', '/artikler/bakterievekst-i-hydraulikksystemer', 'artikkel bakterier bakterievekst sopp mikrobiell vekst hydraulikkolje slam biofilm', 'Fagartikkel om mikrobiell vekst i hydraulikkolje', 'i:news'],
+    ['Stoffkartotek: slik holder du sikkerhetsdatabladene i orden', '/artikler/stoffkartotek-sikkerhetsdatablad', 'artikkel stoffkartotek sikkerhetsdatablad sds hms kjemikalier', 'Fagartikkel om stoffkartotek og SDS', 'i:news'],
     ['Om oss', '/om-oss', 'fuglesangs tech historie', 'Smøremidler siden 1982', 'i:info'],
     ['Våre ansatte', '/vre-ansatte', 'kontaktpersoner ansatte', 'Fagfolk med direkte kontaktinfo', 'i:users'],
     ['Kontakt oss', '/kontakt-oss', 'telefon adresse e-post åpningstider', 'Telefon 22 54 20 00 · Caspar Storms vei 21', 'i:phone'],
