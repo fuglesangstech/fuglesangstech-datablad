@@ -4,7 +4,7 @@
     <script src="https://datablad.fuglesangstech.no/nett/artikler.js" defer></script>
 
   Finner publiserte artikler under /artikler/ og legger nye kort inn på
-    - forsiden (#ftx-nw, de 4 nyeste)
+    - forsiden (#ftx-nw, de 2 nyeste)
     - /artikler (#ftx-arts, alle – søk og filter virker som før)
     - /ressurser (som «Fagartikler», via window.ftArtikler())
   Kortene som allerede står i kodeblokkene beholdes; bare artikler som mangler legges til.
@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   if (window.__ftArtikler) return; window.__ftArtikler = 1;
-  var VERSJON = '2026-11-12a', KEY = 'ft-artikler-v1', SIDEKEY = 'ft-artikkelsider-v1', TTL = 3600e3, MAKS = 30, FORSIDE = 4;
+  var VERSJON = '2026-12-04a', KEY = 'ft-artikler-v1', SIDEKEY = 'ft-artikkelsider-v1', TTL = 3600e3, MAKS = 30, FORSIDE = 2; // forsiden har to kolonner: vis de to nyeste
   var GENERISK = /delingsbilde|social-share|default-share/i;
   var MND = ['januar', 'februar', 'mars', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'desember'];
 
