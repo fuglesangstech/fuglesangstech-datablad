@@ -5,8 +5,9 @@
 
   Kunden krysser av produktene sine (enkeltvis, Shift+klikk for flere, «Velg alle treff»,
   «Lim inn liste» med varenumre/produktnavn, eller «Hent fra tilbudslisten»), og laster ned én ZIP med
-  sikkerhetsdatabladene (og ev. produktdatabladene) i én mappe per leverandør, pluss innholdsfortegnelse
-  som PDF og CSV. Alt skjer i nettleseren: filene hentes fra dette repoet (GitHub Pages).
+  sikkerhetsdatabladene (og ev. produktdatabladene) i én mappe per leverandør, pluss en oversikt i det
+  formatet kunden velger: Excel (redigerbar, med lenker til filene – her kan kunden føre opp SDS fra andre
+  leverandører), PDF (til utskrift) og/eller CSV (import i stoffkartotek-systemer). Alt skjer i nettleseren: filene hentes fra dette repoet (GitHub Pages).
   Valget lagres i nettleseren (localStorage «ft-stoffkartotek-v1»), så listen kan oppdateres senere.
   Nedlastingen huskes per fil (sel.filer = {sti: dato}). Neste gang vises hvilke datablad som har kommet i ny
   versjon (datablad-nylig.json) eller er nye siden sist, og kunden kan laste ned bare endringene.
@@ -17,7 +18,7 @@
 (function () {
   'use strict';
   if (window.__ftSK) return; window.__ftSK = 1;
-  var VERSJON = '2026-11-17b';
+  var VERSJON = '2026-12-07';
   var GH = 'https://datablad.fuglesangstech.no/';
   var KEY = 'ft-stoffkartotek-v1', TKEY = 'ft-tilbudsliste-v1', NAVY = '#052b69';
   var JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
@@ -106,6 +107,7 @@
     '.ftsk-opt{display:flex;flex-direction:column;gap:10px;background:#f5f8fc;border-radius:10px;padding:14px 16px;margin-top:6px}',
     '.ftsk-opt label{display:flex;gap:10px;align-items:flex-start;font-size:15px;cursor:pointer}.ftsk-opt label small{display:block;color:#6b7686;font-size:13px}',
     '.ftsk-opt input[type=checkbox]{width:18px;height:18px;accent-color:' + NAVY + ';margin-top:2px;flex:0 0 18px}',
+    '.ftsk-opt .ftsk-oh{font-size:15px;font-weight:600;color:' + NAVY + ';margin-top:4px}.ftsk-opt .ftsk-oh small{display:block;font-weight:400;color:#6b7686;font-size:13px}',
     '.ftsk-opt input[type=text]{font:inherit;font-size:15px;padding:9px 12px;border:1px solid #c9d5e8;border-radius:8px;width:100%;box-sizing:border-box;margin-top:4px}',
     '.ftsk-res{margin-top:14px;font-size:15px}.ftsk-res h3{font-size:15px;margin:12px 0 6px;color:' + NAVY + '}',
     '.ftsk-res ul{margin:0;padding:0;list-style:none}.ftsk-res li{padding:5px 0;border-bottom:1px solid #eef1f5}',
@@ -127,6 +129,8 @@
   var DB = null, R = [], BYKEY = {}, NYL = {}, sel = lsGet(KEY, { valgt: [], pds: false, toc: true, firma: '' });
   if (!sel || !Array.isArray(sel.valgt)) sel = { valgt: [], pds: false, toc: true, firma: '' };
   if (!sel.filer || typeof sel.filer !== 'object') sel.filer = {};
+  // formater for oversikten (fra 2026-12): Excel og PDF som standard, CSV ved behov. Gammel «toc: false» betyr ingen oversikt.
+  if (!sel.fmt || typeof sel.fmt !== 'object') sel.fmt = sel.toc === false ? { xlsx: false, pdf: false, csv: false } : { xlsx: true, pdf: true, csv: false };
   var VALGT = {}; sel.valgt.forEach(function (k) { VALGT[k] = 1; });
   function save() { sel.valgt = Object.keys(VALGT); lsSet(KEY, sel); }
   function valgte() { return R.filter(function (r) { return VALGT[key(r)]; }); }
@@ -427,7 +431,10 @@
     if (v.length && e) body = '<p class="lead">Sist lastet ned ' + esc(datoNo(sel.lastet)) + '. ' + (e.alle.length ? [e.endret.length ? e.endret.length + ' datablad i ny versjon' : '', e.nye.length ? e.nye.length + ' som ikke er lastet ned ennå' : ''].filter(Boolean).join(' og ') + '.' : 'Ingen nye versjoner registrert siden da. Vi sjekker databladene mot leverandørene hver måned.') + '</p>' + body;
     body += '<div class="ftsk-opt">' +
       '<label><input type="checkbox" id="ftsk-pds"' + (sel.pds ? ' checked' : '') + '><span>Ta med produktdatablad (PDS)<small>Sikkerhetsdatabladene er alltid med.</small></span></label>' +
-      '<label><input type="checkbox" id="ftsk-toc"' + (sel.toc !== false ? ' checked' : '') + '><span>Innholdsfortegnelse (PDF og CSV)<small>CSV-filen kan leses inn i Excel eller stoffkartotek-systemer.</small></span></label>' +
+      '<div class="ftsk-oh">Oversikt over databladene<small>Velg ett eller flere formater.</small></div>' +
+      '<label><input type="checkbox" class="ftsk-fmt" data-f="xlsx"' + (sel.fmt.xlsx ? ' checked' : '') + '><span>Excel (.xlsx) – anbefalt<small>Redigerbar oversikt med lenker til filene. Her kan dere også føre opp SDS fra andre leverandører.</small></span></label>' +
+      '<label><input type="checkbox" class="ftsk-fmt" data-f="pdf"' + (sel.fmt.pdf ? ' checked' : '') + '><span>PDF<small>Til utskrift og perm.</small></span></label>' +
+      '<label><input type="checkbox" class="ftsk-fmt" data-f="csv"' + (sel.fmt.csv ? ' checked' : '') + '><span>CSV<small>For import i stoffkartotek-systemer.</small></span></label>' +
       '<label style="display:block">Firma eller avdeling <small style="display:inline">(valgfritt – vises på innholdsfortegnelsen)</small><input type="text" id="ftsk-firma" value="' + esc(sel.firma || '') + '" autocomplete="organization"></label>' +
       '</div><div id="ftsk-p" hidden><div class="ftsk-prog"><i></i></div><div class="ftsk-msg" id="ftsk-pm"></div></div>';
     var harEndr = e && e.alle.length;
@@ -440,9 +447,11 @@
       var b = e.target.closest('.rm'); if (!b) return;
       delete VALGT[b.getAttribute('data-k')]; save(); refresh(); visListe();
     });
-    var pds = d.querySelector('#ftsk-pds'), toc = d.querySelector('#ftsk-toc'), firma = d.querySelector('#ftsk-firma');
+    var pds = d.querySelector('#ftsk-pds'), firma = d.querySelector('#ftsk-firma');
     pds.addEventListener('change', function () { sel.pds = pds.checked; save(); refresh(); });
-    toc.addEventListener('change', function () { sel.toc = toc.checked; save(); });
+    [].forEach.call(d.querySelectorAll('.ftsk-fmt'), function (cb) {
+      cb.addEventListener('change', function () { sel.fmt[cb.getAttribute('data-f')] = cb.checked; sel.toc = sel.fmt.xlsx || sel.fmt.pdf || sel.fmt.csv; save(); });
+    });
     firma.addEventListener('input', function () { sel.firma = firma.value.trim(); save(); });
     var tom = d.querySelector('#ftsk-tom');
     if (tom) tom.addEventListener('click', function () {
@@ -505,7 +514,7 @@
     var BARE = null; if (bare) { BARE = {}; bare.forEach(function (p) { BARE[p] = 1; }); }
     var v = valgte(); if (!v.length) return;
     if (BARE) v = v.filter(function (r) { return docsAv(r).some(function (dd) { return BARE[dd[1][2]]; }); });
-    var medPds = sel.pds, medToc = sel.toc !== false;
+    var medPds = sel.pds, F = sel.fmt || {}, medToc = !!(F.xlsx || F.pdf || F.csv);
     var box = d.querySelector('#ftsk-p'), bar = box.querySelector('i'), pm = box.querySelector('#ftsk-pm');
     box.hidden = false; btn.disabled = true; d.__busy = true; pm.className = 'ftsk-msg'; pm.textContent = 'Gjør klart …';
     // én oppføring per dokument; samme fil brukes bare én gang i ZIP-en
@@ -529,7 +538,7 @@
     var brukt = {};
     jobs.forEach(function (j) { var f = j.fil, n = 2; while (brukt[f.toLowerCase()]) f = j.fil.replace(/\.pdf$/, ' (' + (n++) + ').pdf'); brukt[f.toLowerCase()] = 1; j.fil = f; });
     // pdf-lib er bare til innholdsfortegnelsen i PDF – feiler den, lages ZIP-en likevel (med CSV)
-    var pdfOk = medToc ? script(PDFLIB).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
+    var pdfOk = F.pdf ? script(PDFLIB).then(function () { return true; }, function () { return false; }) : Promise.resolve(false);
     Promise.all([window.JSZip ? 1 : script(JSZIP), pdfOk]).then(function (libs) {
       var harPdf = libs[1];
       var zip = new window.JSZip(), done = 0, i = 0;
@@ -542,10 +551,12 @@
       }
       return Promise.all([one(), one(), one(), one()]).then(function () {
         if (!medToc) return null;
-        pm.textContent = 'Lager innholdsfortegnelse …';
-        zip.file('Innholdsfortegnelse.csv', csv(rader));
-        if (!harPdf || !window.PDFLib) return null;
-        return tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Innholdsfortegnelse.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); });
+        pm.textContent = 'Lager oversikten …';
+        if (F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader));
+        var xl = F.xlsx ? xlsx(rader, !!BARE).then(function (bytes) { zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.xlsx', bytes); })
+          .catch(function (e) { if (window.console) console.warn('Stoffkartotek: Excel-oversikten feilet', e); if (!F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader)); }) : null;
+        var pd = F.pdf && harPdf && window.PDFLib ? tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Innholdsfortegnelse.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); }) : null;
+        return Promise.all([xl, pd]);
       }).then(function () {
         pm.textContent = 'Pakker ZIP-filen …';
         return zip.generateAsync({ type: 'blob', compression: 'STORE' }, function (m) { bar.style.width = (90 + m.percent / 10) + '%'; });
@@ -579,6 +590,128 @@
       lines.push([x.r.name, x.r.nr, x.r.lev, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', x.label && x.label !== x.type ? x.label : '', x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', x.job && x.job.ok ? x.job.fil : (x.status === 'mangler' ? 'Ingen SDS her – spør oss' : 'Kunne ikke hentes'), x.job ? url(x.job.path) : ''].map(q).join(';'));
     });
     return '﻿' + lines.join('\r\n') + '\r\n';
+  }
+
+  /* ---------- Excel-oversikt (.xlsx) ----------
+     Lages for hånd med JSZip (som allerede er lastet) – ingen ekstra bibliotek. Én tabell kunden kan redigere:
+     våre kolonner (navy) + kolonner kunden fyller ut selv (lyseblå). Nye rader under tabellen blir automatisk en del av den.
+     «Fil» lenker relativt til PDF-en i ZIP-mappen, så lenkene virker når ZIP-en er pakket ut med Excel-filen på samme sted. */
+  function xlsx(rader, bareEndr) {
+    var X = function (s) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var SS = [], SSI = {};
+    function si(s) { s = String(s == null ? '' : s); if (!(s in SSI)) { SSI[s] = SS.length; SS.push(s); } return SSI[s]; }
+    function col(i) { var s = ''; i++; while (i) { var m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = (i - m - 1) / 26; } return s; }
+    function str(ref, s, st) { return s === '' || s == null ? '<c r="' + ref + '"' + (st ? ' s="' + st + '"' : '') + '/>' : '<c r="' + ref + '" t="s"' + (st ? ' s="' + st + '"' : '') + '><v>' + si(s) + '</v></c>'; }
+    function lnk(ref, target, vis, st) {   // HYPERLINK-formel; strengene i formler kan være høyst 255 tegn
+      if (!target || target.length > 255 || String(vis).length > 255) return str(ref, vis, 5);
+      var q = function (s) { return String(s).replace(/"/g, '""'); };
+      return '<c r="' + ref + '" t="str" s="' + st + '"><f>' + X('HYPERLINK("' + q(target) + '","' + q(vis) + '")') + '</f><v>' + X(vis) + '</v></c>';
+    }
+    var VAR = ['Produkt', 'Produktnr.', 'Leverandør', 'Dokument', 'Variant', 'Språk', 'Fil', 'Nettadresse'];
+    var EGNE = ['SDS-dato', 'Bruksområde / avdeling', 'Lagringssted', 'Ansvarlig', 'Sist kontrollert', 'Merknad'];
+    var KOL = VAR.concat(EGNE), BRE = [36, 13, 20, 18, 16, 10, 46, 14, 12, 24, 18, 18, 15, 30];
+    var H0 = 5, rows = [], last = H0;
+    var tittel = (bareEndr ? 'Stoffkartotek – endringer' : 'Stoffkartotek') + (sel.firma ? ' – ' + sel.firma : '');
+    rows.push('<row r="1" ht="24" customHeight="1">' + str('A1', tittel, 1) + '</row>');
+    rows.push('<row r="2">' + str('A2', 'Satt sammen ' + datoNo(idag()) + ' fra Fuglesangs Tech (fuglesangstech.no/datablad). Datablad kontrollert mot leverandørene ' + datoNo(DB.oppdatert) + '.', 2) + '</row>');
+    rows.push('<row r="3">' + str('A3', bareEndr ? 'Bare datablad som er nye eller i ny versjon siden forrige nedlasting. Kopier radene inn i hovedoversikten og bytt ut de gamle filene.' : 'Legg til SDS fra andre leverandører på en ny rad rett under tabellen – den utvider seg automatisk. Se fanen «Slik bruker du oversikten».', 2) + '</row>');
+    rows.push('<row r="' + H0 + '" ht="32" customHeight="1">' + KOL.map(function (k, i) { return str(col(i) + H0, k, i < VAR.length ? 3 : 4); }).join('') + '</row>');
+    rader.forEach(function (x) {
+      var r = ++last, c = [], ok = x.job && x.job.ok, web = x.job ? url(x.job.path) : '';
+      c.push(str('A' + r, x.r.name, 5), str('B' + r, x.r.nr || '', 5), str('C' + r, x.r.lev, 5),
+        str('D' + r, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', 5),
+        str('E' + r, x.label && x.label !== x.type ? x.label : '', 5),
+        str('F' + r, x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', 5));
+      if (ok) c.push(lnk('G' + r, x.job.fil, x.job.fil.replace(/^[^\/]+\//, ''), 6));
+      else c.push(str('G' + r, x.status === 'mangler' ? 'Ingen SDS hos oss – spør oss' : 'Kunne ikke hentes – bruk nettadressen', 10));
+      c.push(web ? lnk('H' + r, web, 'Åpne på nett', 6) : str('H' + r, '', 5));
+      for (var i = VAR.length; i < KOL.length; i++) c.push(str(col(i) + r, '', 5));
+      rows.push('<row r="' + r + '">' + c.join('') + '</row>');
+    });
+    var ref = 'A' + H0 + ':' + col(KOL.length - 1) + last;
+    var NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+    var sheet1 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet ' + NS + '><sheetPr><tabColor rgb="FF052B69"/><pageSetUpPr fitToPage="1"/></sheetPr><dimension ref="A1:' + col(KOL.length - 1) + last + '"/>' +
+      '<sheetViews><sheetView tabSelected="1" workbookViewId="0" zoomScale="100"><pane ySplit="' + H0 + '" topLeftCell="A' + (H0 + 1) + '" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A' + (H0 + 1) + '" sqref="A' + (H0 + 1) + '"/></sheetView></sheetViews>' +
+      '<sheetFormatPr defaultRowHeight="15"/><cols>' + BRE.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>' +
+      '<sheetData>' + rows.join('') + '</sheetData>' +
+      '<dataValidations count="2"><dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="D' + (H0 + 1) + ':D2000"><formula1>"Sikkerhetsdatablad,Produktdatablad"</formula1></dataValidation>' +
+      '<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="F' + (H0 + 1) + ':F2000"><formula1>"Norsk,Engelsk,Annet"</formula1></dataValidation></dataValidations>' +
+      '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
+      '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>';
+    var table = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="1" name="Stoffkartotek" displayName="Stoffkartotek" ref="' + ref + '" totalsRowShown="0"><autoFilter ref="' + ref + '"/>' +
+      '<tableColumns count="' + KOL.length + '">' + KOL.map(function (k, i) { return '<tableColumn id="' + (i + 1) + '" name="' + X(k) + '"/>'; }).join('') + '</tableColumns>' +
+      '<tableStyleInfo name="TableStyleLight1" showFirstColumn="0" showLastColumn="0" showRowStripes="1" showColumnStripes="0"/></table>';
+    // fanen med veiledning
+    var hjelp = [
+      ['Slik bruker du oversikten', 8],
+      ['', 0],
+      ['1. Pakk ut hele ZIP-filen', 9], ['Lagre mappen der alle ansatte og verneombudet kommer til, for eksempel en felles mappe på nettverket, SharePoint eller Teams. Lenkene i kolonnen «Fil» virker når Excel-filen ligger i samme mappe som leverandørmappene.', 7],
+      ['', 0],
+      ['2. Legg til SDS fra andre leverandører', 9], ['Lag én mappe per leverandør ved siden av våre (for eksempel «Leverandør X») og lagre sikkerhetsdatabladene der. Skriv produktet på en ny rad rett under tabellen – tabellen utvider seg automatisk.', 7],
+      ['Tips: Bruk samme filnavn som oss, «Produktnavn - SDS (NO).pdf», så er det lett å finne og bytte ut riktig fil senere.', 7],
+      ['', 0],
+      ['3. Fyll ut de lyseblå kolonnene', 9], ['SDS-dato, bruksområde/avdeling, lagringssted, ansvarlig, sist kontrollert og merknad fyller dere ut selv. Disse kolonnene er et forslag – endre eller legg til det dere trenger.', 7],
+      ['', 0],
+      ['4. Hold kartoteket oppdatert', 9], ['Åpne fuglesangstech.no/datablad i samme nettleser. Der ser du hvilke datablad som har kommet i ny versjon, og kan laste ned bare endringene. Legg den nye filen i leverandørmappen, flytt den gamle til en «Arkiv»-mappe og oppdater SDS-datoen her. Gamle versjoner skal tas vare på.', 7],
+      ['Gå gjennom kartoteket minst én gang i året, og be andre leverandører om siste versjon av sine datablad.', 7],
+      ['', 0],
+      ['Krav og sjekkliste for stoffkartotek: fuglesangstech.no/artikler/stoffkartotek-sikkerhetsdatablad', 7],
+      ['Mangler dere et datablad? Kontakt Fuglesangs Tech: post@fuglesangstech.no · 22 54 20 00', 7]
+    ];
+    var sheet2 = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet ' + NS + '><sheetViews><sheetView showGridLines="0" workbookViewId="0"/></sheetViews><sheetFormatPr defaultRowHeight="15"/><cols><col min="1" max="1" width="110" customWidth="1"/></cols><sheetData>' +
+      hjelp.map(function (h, i) { var lang = h[1] === 7 && h[0].length > 110; return '<row r="' + (i + 1) + '"' + (lang ? ' ht="' + (15 * Math.ceil(h[0].length / 105)) + '" customHeight="1"' : h[1] === 8 ? ' ht="24" customHeight="1"' : '') + '>' + str('A' + (i + 1), h[0], h[1]) + '</row>'; }).join('') +
+      '</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
+    var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<fonts count="7"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><b/><sz val="16"/><color rgb="FF052B69"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><sz val="10"/><color rgb="FF5B6577"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><b/><sz val="11"/><color rgb="FF052B69"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><u/><sz val="11"/><color rgb="FF0563C1"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
+      '<font><i/><sz val="11"/><color rgb="FFB42318"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font></fonts>' +
+      '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FF052B69"/><bgColor indexed="64"/></patternFill></fill>' +
+      '<fill><patternFill patternType="solid"><fgColor rgb="FFDCE6F4"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+      '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
+      '<border><left style="thin"><color rgb="FFD6DEEA"/></left><right style="thin"><color rgb="FFD6DEEA"/></right><top style="thin"><color rgb="FFD6DEEA"/></top><bottom style="thin"><color rgb="FFD6DEEA"/></bottom><diagonal/></border></borders>' +
+      '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+      '<cellXfs count="11">' +
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +                                                                     // 0
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 1 tittel
+      '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 2 info
+      '<xf numFmtId="0" fontId="3" fillId="2" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +   // 3 vår overskrift
+      '<xf numFmtId="0" fontId="4" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment vertical="center" wrapText="1"/></xf>' +   // 4 kundens overskrift
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +   // 5 celle
+      '<xf numFmtId="0" fontId="5" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +   // 6 lenke
+      '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf>' +   // 7 brødtekst
+      '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 8 veiledningstittel
+      '<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 9 deloverskrift
+      '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +   // 10 «kunne ikke hentes»
+      '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
+    var sst = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="' + SS.length + '" uniqueCount="' + SS.length + '">' +
+      SS.map(function (s) { return '<si><t xml:space="preserve">' + X(s) + '</t></si>'; }).join('') + '</sst>';
+    var R_ = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships', PR = 'http://schemas.openxmlformats.org/package/2006/relationships';
+    var z = new window.JSZip();
+    z.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>' +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' +
+      '<Override PartName="/xl/tables/table1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.table+xml"/>' +
+      '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>' +
+      '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>' +
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>');
+    z.file('_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + PR + '"><Relationship Id="rId1" Type="' + R_ + '/officeDocument" Target="xl/workbook.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>');
+    z.file('docProps/core.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>' + X(tittel) + '</dc:title><dc:creator>Fuglesangs Tech AS</dc:creator><dcterms:created xsi:type="dcterms:W3CDTF">' + new Date().toISOString().replace(/\.\d+Z$/, 'Z') + '</dcterms:created></cp:coreProperties>');
+    z.file('xl/workbook.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook ' + NS + '><bookViews><workbookView activeTab="0"/></bookViews><sheets><sheet name="Stoffkartotek" sheetId="1" r:id="rId1"/><sheet name="Slik bruker du oversikten" sheetId="2" r:id="rId2"/></sheets>' +
+      '<definedNames><definedName name="_xlnm.Print_Titles" localSheetId="0">Stoffkartotek!$' + H0 + ':$' + H0 + '</definedName></definedNames><calcPr calcId="191029"/></workbook>');
+    z.file('xl/_rels/workbook.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + PR + '"><Relationship Id="rId1" Type="' + R_ + '/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="' + R_ + '/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="' + R_ + '/styles" Target="styles.xml"/><Relationship Id="rId4" Type="' + R_ + '/sharedStrings" Target="sharedStrings.xml"/></Relationships>');
+    z.file('xl/worksheets/sheet1.xml', sheet1);
+    z.file('xl/worksheets/sheet2.xml', sheet2);
+    z.file('xl/worksheets/_rels/sheet1.xml.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="' + PR + '"><Relationship Id="rId1" Type="' + R_ + '/table" Target="../tables/table1.xml"/></Relationships>');
+    z.file('xl/tables/table1.xml', table);
+    z.file('xl/styles.xml', styles);
+    z.file('xl/sharedStrings.xml', sst);
+    return z.generateAsync({ type: 'uint8array', compression: 'DEFLATE' });
   }
 
   function tocPdf(rader, bareEndr) {
