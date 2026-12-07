@@ -16,6 +16,7 @@
   4d. Sjekker alle sider, lenker og bilder på fuglesangstech.no for døde lenker (verktoy/lenkesjekk.js).
   4f. Oppdaterer dokumentutvalget fra Perma-Tec, Vickers og LE, og fagartiklene (verktoy/utvalg.js → dokumenter.json).
   4c. Bygger datablad-oversikt.json (verktoy/oversikt.js) til datablad-siden /datablad.
+  4g. Leser revisjonsdatoen i hvert SDS til sds-datoer.json (verktoy/sds-datoer.js), brukt i stoffkartotekets Excel-oversikt.
   4e. Kopierer Perma-Tec sine datablad fra perma-tec.com til perma/datablad/ (verktoy/perma.js).
   4b. Henter Vickers Oils sine PDS, SDS og NSF-sertifikater (verktoy/vickers.js) til vickers/.
   5. Oppdaterer datablad.json (full liste med kilde, sjekksum og datoer) og datablad-indeks.json
@@ -164,6 +165,9 @@ async function pool(items, n, fn) {
   let utv = null, utvErr = '';
   try { utv = await require('./utvalg.js').run(root); } catch (e) { utvErr = e.message; }
   try { ovr = require('./oversikt.js').build(root, grab(ch, 'CD'), grab(le, 'LD')); } catch (e) { ovrErr = e.message; }
+  // Revisjonsdato fra hvert SDS (verktoy/sds-datoer.js) – fyller «SDS-dato» i Excel-oversikten i stoffkartoteket
+  let sdd = null, sddErr = '';
+  try { sdd = require('./sds-datoer.js').build(root); } catch (e) { sddErr = e.message; }
 
   // Lenkesjekk av hele fuglesangstech.no (verktoy/lenkesjekk.js) – kjøres etter at filene over er oppdatert
   let lnk = null, lnkErr = '';
@@ -190,6 +194,7 @@ async function pool(items, n, fn) {
     '\n## Chesterton-litteratur\n' + (lit ? 'Dokumenter hos Chesterton: ' + lit.funnet + '. Koblet til våre produkter: ' + lit.koblet + '. Generelle: ' + lit.generelt + '.\n' : 'Kunne ikke oppdateres denne gangen: ' + litErr + ' (litteratur.json er uendret).\n') +
     require('./utvalg.js').rapport(utv, utvErr) +
     '\n## Datablad-oversikt (/datablad)\n' + (ovr ? 'Produkter: ' + ovr.rader + '. SDS: ' + ovr.sds + '. PDS: ' + ovr.pds + '. Sertifikater og bruksanvisninger: ' + ovr.dok + '. Ressurser (/ressurser): ' + ovr.ressurser + '.\n' : 'Kunne ikke bygges: ' + ovrErr + ' (forrige datablad-oversikt.json er beholdt).\n') +
+    '\n## SDS-datoer (stoffkartoteket)\n' + (sdd ? 'SDS med revisjonsdato: ' + sdd.medDato + ' av ' + sdd.sds + ' (lest på nytt nå: ' + sdd.lestNa + '). Uten dato (kunden fyller inn selv): ' + sdd.mangler.length + '.\n' : 'Kunne ikke oppdateres denne gangen: ' + sddErr + ' (sds-datoer.json er uendret).\n') +
     require('./lenkesjekk.js').rapport(lnk, lnkErr);
   fs.writeFileSync(path.join(root, 'synk-rapport.md'), md);
   console.log(md);

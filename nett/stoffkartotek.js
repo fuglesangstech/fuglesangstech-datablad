@@ -552,11 +552,13 @@
       return Promise.all([one(), one(), one(), one()]).then(function () {
         if (!medToc) return null;
         pm.textContent = 'Lager oversikten …';
-        if (F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader));
-        var xl = F.xlsx ? xlsx(rader, !!BARE).then(function (bytes) { zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.xlsx', bytes); })
-          .catch(function (e) { if (window.console) console.warn('Stoffkartotek: Excel-oversikten feilet', e); if (!F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader)); }) : null;
-        var pd = F.pdf && harPdf && window.PDFLib ? tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Innholdsfortegnelse.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); }) : null;
-        return Promise.all([xl, pd]);
+        return sdsDatoer().then(function (dt) {
+          if (F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader));
+          var xl = F.xlsx ? xlsx(rader, !!BARE, dt).then(function (bytes) { zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.xlsx', bytes); })
+            .catch(function (e) { if (window.console) console.warn('Stoffkartotek: Excel-oversikten feilet', e); if (!F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader)); }) : null;
+          var pd = F.pdf && harPdf && window.PDFLib ? tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Innholdsfortegnelse.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); }) : null;
+          return Promise.all([xl, pd]);
+        });
       }).then(function () {
         pm.textContent = 'Pakker ZIP-filen …';
         return zip.generateAsync({ type: 'blob', compression: 'STORE' }, function (m) { bar.style.width = (90 + m.percent / 10) + '%'; });
@@ -585,9 +587,9 @@
   function status(x) { return x.status === 'mangler' ? 'Ingen SDS her – spør oss' : x.job && x.job.ok ? x.job.fil : 'Kunne ikke hentes – ' + url(x.job.path); }
   function csv(rader) {
     var q = function (s) { s = String(s == null ? '' : s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-    var lines = [['Produkt', 'Produktnr.', 'Leverandør', 'Dokument', 'Variant', 'Språk', 'Fil i ZIP', 'Nettadresse'].join(';')];
+    var lines = [['Produkt', 'Produktnr.', 'Leverandør', 'Dokument', 'Variant', 'Språk', 'Fil i ZIP', 'Nettadresse', 'SDS-dato'].join(';')];
     rader.forEach(function (x) {
-      lines.push([x.r.name, x.r.nr, x.r.lev, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', x.label && x.label !== x.type ? x.label : '', x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', x.job && x.job.ok ? x.job.fil : (x.status === 'mangler' ? 'Ingen SDS her – spør oss' : 'Kunne ikke hentes'), x.job ? url(x.job.path) : ''].map(q).join(';'));
+      lines.push([x.r.name, x.r.nr, x.r.lev, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', x.label && x.label !== x.type ? x.label : '', x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', x.job && x.job.ok ? x.job.fil : (x.status === 'mangler' ? 'Ingen SDS her – spør oss' : 'Kunne ikke hentes'), x.job ? url(x.job.path) : '', x.type === 'SDS' && x.job && SDSD && SDSD[x.job.path] && SDSD[x.job.path].dato ? datoNo(SDSD[x.job.path].dato) : ''].map(q).join(';'));
     });
     return '﻿' + lines.join('\r\n') + '\r\n';
   }
@@ -596,7 +598,15 @@
      Lages for hånd med JSZip (som allerede er lastet) – ingen ekstra bibliotek. Én tabell kunden kan redigere:
      våre kolonner (navy) + kolonner kunden fyller ut selv (lyseblå). Nye rader under tabellen blir automatisk en del av den.
      «Fil» lenker relativt til PDF-en i ZIP-mappen, så lenkene virker når ZIP-en er pakket ut med Excel-filen på samme sted. */
-  function xlsx(rader, bareEndr) {
+  // revisjonsdatoen i hvert SDS, lest ut av den månedlige synken (verktoy/sds-datoer.js). Mangler fila, blir kolonnen tom.
+  var SDSD = null;
+  function sdsDatoer() {
+    if (SDSD) return Promise.resolve(SDSD);
+    return fetch(GH + 'sds-datoer.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+      .then(function (j) { SDSD = (j && j.filer) || {}; return SDSD; });
+  }
+  function xlsx(rader, bareEndr, datoer) {
+    datoer = datoer || {};
     var X = function (s) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
     var SS = [], SSI = {};
     function si(s) { s = String(s == null ? '' : s); if (!(s in SSI)) { SSI[s] = SS.length; SS.push(s); } return SSI[s]; }
@@ -607,6 +617,10 @@
       var q = function (s) { return String(s).replace(/"/g, '""'); };
       return '<c r="' + ref + '" t="str" s="' + st + '"><f>' + X('HYPERLINK("' + q(target) + '","' + q(vis) + '")') + '</f><v>' + X(vis) + '</v></c>';
     }
+    function dato(ref, iso) {   // ekte Excel-dato (serienummer) vist som dd.mm.åååå
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return str(ref, '', 5);
+      return '<c r="' + ref + '" s="11"><v>' + Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(1899, 11, 30)) / 864e5) + '</v></c>';
+    }
     var VAR = ['Produkt', 'Produktnr.', 'Leverandør', 'Dokument', 'Variant', 'Språk', 'Fil', 'Nettadresse'];
     var EGNE = ['SDS-dato', 'Bruksområde / avdeling', 'Lagringssted', 'Ansvarlig', 'Sist kontrollert', 'Merknad'];
     var KOL = VAR.concat(EGNE), BRE = [36, 13, 20, 18, 16, 10, 46, 14, 12, 24, 18, 18, 15, 30];
@@ -614,7 +628,7 @@
     var tittel = (bareEndr ? 'Stoffkartotek – endringer' : 'Stoffkartotek') + (sel.firma ? ' – ' + sel.firma : '');
     rows.push('<row r="1" ht="24" customHeight="1">' + str('A1', tittel, 1) + '</row>');
     rows.push('<row r="2">' + str('A2', 'Satt sammen ' + datoNo(idag()) + ' fra Fuglesangs Tech (fuglesangstech.no/datablad). Datablad kontrollert mot leverandørene ' + datoNo(DB.oppdatert) + '.', 2) + '</row>');
-    rows.push('<row r="3">' + str('A3', bareEndr ? 'Bare datablad som er nye eller i ny versjon siden forrige nedlasting. Kopier radene inn i hovedoversikten og bytt ut de gamle filene.' : 'Legg til SDS fra andre leverandører på en ny rad rett under tabellen – den utvider seg automatisk. Se fanen «Slik bruker du oversikten».', 2) + '</row>');
+    rows.push('<row r="3">' + str('A3', bareEndr ? 'Bare datablad som er nye eller i ny versjon siden forrige nedlasting. Kopier radene inn i hovedoversikten og bytt ut de gamle filene.' : 'SDS-dato er revisjonsdatoen som står i sikkerhetsdatabladet. Legg til SDS fra andre leverandører på en ny rad rett under tabellen – den utvider seg automatisk. Se fanen «Slik bruker du oversikten».', 2) + '</row>');
     rows.push('<row r="' + H0 + '" ht="32" customHeight="1">' + KOL.map(function (k, i) { return str(col(i) + H0, k, i < VAR.length ? 3 : 4); }).join('') + '</row>');
     rader.forEach(function (x) {
       var r = ++last, c = [], ok = x.job && x.job.ok, web = x.job ? url(x.job.path) : '';
@@ -625,7 +639,9 @@
       if (ok) c.push(lnk('G' + r, x.job.fil, x.job.fil.replace(/^[^\/]+\//, ''), 6));
       else c.push(str('G' + r, x.status === 'mangler' ? 'Ingen SDS hos oss – spør oss' : 'Kunne ikke hentes – bruk nettadressen', 10));
       c.push(web ? lnk('H' + r, web, 'Åpne på nett', 6) : str('H' + r, '', 5));
-      for (var i = VAR.length; i < KOL.length; i++) c.push(str(col(i) + r, '', 5));
+      var sd = x.type === 'SDS' && x.job && datoer[x.job.path] ? datoer[x.job.path].dato : '';
+      c.push(dato('I' + r, sd));
+      for (var i = VAR.length + 1; i < KOL.length; i++) c.push(str(col(i) + r, '', 5));
       rows.push('<row r="' + r + '">' + c.join('') + '</row>');
     });
     var ref = 'A' + H0 + ':' + col(KOL.length - 1) + last;
@@ -650,7 +666,8 @@
       ['2. Legg til SDS fra andre leverandører', 9], ['Lag én mappe per leverandør ved siden av våre (for eksempel «Leverandør X») og lagre sikkerhetsdatabladene der. Skriv produktet på en ny rad rett under tabellen – tabellen utvider seg automatisk.', 7],
       ['Tips: Bruk samme filnavn som oss, «Produktnavn - SDS (NO).pdf», så er det lett å finne og bytte ut riktig fil senere.', 7],
       ['', 0],
-      ['3. Fyll ut de lyseblå kolonnene', 9], ['SDS-dato, bruksområde/avdeling, lagringssted, ansvarlig, sist kontrollert og merknad fyller dere ut selv. Disse kolonnene er et forslag – endre eller legg til det dere trenger.', 7],
+      ['3. De lyseblå kolonnene', 9], ['SDS-dato er fylt ut for databladene fra oss: det er revisjonsdatoen som står i selve sikkerhetsdatabladet. Står den tom, fant vi ikke datoen i PDF-en – den står øverst på første side. For SDS fra andre leverandører fyller dere den inn selv.', 7],
+      ['Bruksområde/avdeling, lagringssted, ansvarlig, sist kontrollert og merknad fyller dere ut selv. Disse kolonnene er et forslag – endre eller legg til det dere trenger.', 7],
       ['', 0],
       ['4. Hold kartoteket oppdatert', 9], ['Åpne fuglesangstech.no/datablad i samme nettleser. Der ser du hvilke datablad som har kommet i ny versjon, og kan laste ned bare endringene. Legg den nye filen i leverandørmappen, flytt den gamle til en «Arkiv»-mappe og oppdater SDS-datoen her. Gamle versjoner skal tas vare på.', 7],
       ['Gå gjennom kartoteket minst én gang i året, og be andre leverandører om siste versjon av sine datablad.', 7],
@@ -662,6 +679,7 @@
       hjelp.map(function (h, i) { var lang = h[1] === 7 && h[0].length > 110; return '<row r="' + (i + 1) + '"' + (lang ? ' ht="' + (15 * Math.ceil(h[0].length / 105)) + '" customHeight="1"' : h[1] === 8 ? ' ht="24" customHeight="1"' : '') + '>' + str('A' + (i + 1), h[0], h[1]) + '</row>'; }).join('') +
       '</sheetData><pageMargins left="0.5" right="0.5" top="0.6" bottom="0.6" header="0.3" footer="0.3"/></worksheet>';
     var styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+      '<numFmts count="1"><numFmt numFmtId="164" formatCode="dd\\.mm\\.yyyy"/></numFmts>' +
       '<fonts count="7"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
       '<font><b/><sz val="16"/><color rgb="FF052B69"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
       '<font><sz val="10"/><color rgb="FF5B6577"/><name val="Calibri"/><family val="2"/><scheme val="minor"/></font>' +
@@ -675,7 +693,7 @@
       '<borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border>' +
       '<border><left style="thin"><color rgb="FFD6DEEA"/></left><right style="thin"><color rgb="FFD6DEEA"/></right><top style="thin"><color rgb="FFD6DEEA"/></top><bottom style="thin"><color rgb="FFD6DEEA"/></bottom><diagonal/></border></borders>' +
       '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
-      '<cellXfs count="11">' +
+      '<cellXfs count="12">' +
       '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +                                                                     // 0
       '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 1 tittel
       '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 2 info
@@ -687,6 +705,7 @@
       '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 8 veiledningstittel
       '<xf numFmtId="0" fontId="4" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +                                                       // 9 deloverskrift
       '<xf numFmtId="0" fontId="6" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment vertical="top"/></xf>' +   // 10 «kunne ikke hentes»
+      '<xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="top"/></xf>' +   // 11 dato
       '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles><dxfs count="0"/><tableStyles count="0" defaultTableStyle="TableStyleMedium2" defaultPivotStyle="PivotStyleLight16"/></styleSheet>';
     var sst = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" count="' + SS.length + '" uniqueCount="' + SS.length + '">' +
       SS.map(function (s) { return '<si><t xml:space="preserve">' + X(s) + '</t></si>'; }).join('') + '</sst>';
