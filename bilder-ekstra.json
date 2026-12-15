@@ -2374,5 +2374,131 @@
 "UTB additiv-serien"
 ]
 ]
+},
+"rpi": {
+"RPBF000, RPBF001, RPBF002 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPBF005, RPBF006, RPBF007 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPCP001": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPTR000, RPTR001": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPCP003, RPCP004, RPCP005 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPEO002, RPEO001": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPHT000": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPHY004, RPHY005, RPHY006 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPHY009, RPHY010, RPHY011 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPGL007, RPGL008, RPGL009 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPMP012, RPMP013, RPMP014 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPMP021, RPMP022, RPMP023 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPCP008, RPCP009, RPCP010 m.fl.": [
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+]
+},
+"biomax": {
+"RPGL000, RPGL001, RPGL002 m.fl.": [
+[
+"rpi/bilder/biomax-spann.webp",
+"Spann"
+],
+[
+"rpi/bilder/biomax-fat-enkelt.webp",
+"Fat"
+],
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPHY000, RPHY001, RPHY002 m.fl.": [
+[
+"rpi/bilder/biomax-spann.webp",
+"Spann"
+],
+[
+"rpi/bilder/biomax-fat-enkelt.webp",
+"Fat"
+],
+[
+"rpi/bilder/ibc.webp",
+"IBC"
+]
+],
+"RPGR000": [
+[
+"rpi/bilder/biomax-spann.webp",
+"Spann"
+],
+[
+"rpi/bilder/biomax-fat-enkelt.webp",
+"Fat"
+]
+],
+"RPST000, RPST001": [
+[
+"rpi/bilder/biomax-fat-enkelt.webp",
+"Fat"
+]
+]
 }
 }
