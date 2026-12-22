@@ -1,0 +1,1350 @@
+{
+ "oppdatert": "2026-12-22",
+ "kilde": "Hentet fra produsentenes produktdatablad (PDS) i dette repoet med verktoy/tekniske-data/build.py. Nøkkel: leverandør → produktnavn slik det står på /produkter. Rader: [etikett, verdi].",
+ "vik": {
+  "Ecosure EAF": [
+   [
+    "Viskositet ved 40 °C",
+    "ISO VG 22: 22 mm²/s · ISO VG 32: 32 mm²/s · ISO VG 46: 46 mm²/s · ISO VG 68: 68 mm²/s · ISO VG 100: 100 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 22: 155 · ISO VG 32: 167 · ISO VG 46: 175 · ISO VG 68: 173 · ISO VG 100: 170"
+   ],
+   [
+    "Flammepunkt",
+    "over 185 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 22: −60 °C · ISO VG 32: −51 °C · ISO VG 46: −48 °C · ISO VG 68: −48 °C · ISO VG 100: −48 °C"
+   ]
+  ],
+  "Ecosure HSE": [
+   [
+    "Viskositet ved 40 °C",
+    "ISO VG 32: 32 mm²/s · ISO VG 46: 46 mm²/s · ISO VG 68: 68 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 32: 150 · ISO VG 46: 151 · ISO VG 68: 153"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 32: over 180 °C · ISO VG 46: over 180 °C · ISO VG 68: over 180 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 32: under −48 °C · ISO VG 46: under −35 °C · ISO VG 68: under −35 °C"
+   ]
+  ],
+  "Vickerlube Bio HYF": [
+   [
+    "Viskositet ved 40 °C",
+    "ISO VG 32: 32 mm²/s · ISO VG 46: 46 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 32: 200 · ISO VG 46: 190"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 32: over 200 °C · ISO VG 46: over 300 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "under −40 °C"
+   ]
+  ],
+  "Vickerlube FG Fluid": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 15: 15 / 4 mm²/s · ISO VG 22: 22 / 4 mm²/s · ISO VG 32: 32 / 6 mm²/s · ISO VG 46: 46 / 7 mm²/s · ISO VG 68: 68 / 9 mm²/s · ISO VG 100: 100 / 11 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 15: 115 · ISO VG 22: 118 · ISO VG 32: 119 · ISO VG 46: 113 · ISO VG 68: 108 · ISO VG 100: 100"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 15: over 160 °C · ISO VG 22: over 165 °C · ISO VG 32: over 190 °C · ISO VG 46: over 205 °C · ISO VG 68: over 215 °C · ISO VG 100: over 225 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 15: −48 °C · ISO VG 22: −48 °C · ISO VG 32: −42 °C · ISO VG 46: −33 °C · ISO VG 68: −30 °C · ISO VG 100: −27 °C"
+   ]
+  ],
+  "Vickerlube FGS Fluid": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 15: 15 / 4 mm²/s · ISO VG 22: 22 / 5 mm²/s · ISO VG 32: 32 / 6 mm²/s · ISO VG 46: 46 / 8 mm²/s · ISO VG 68: 68 / 11 mm²/s · ISO VG 100: 100 / 15 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 15: 129 · ISO VG 22: 133 · ISO VG 32: 139 · ISO VG 46: 147 · ISO VG 68: 154 · ISO VG 100: 154"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 15: over 175 °C · ISO VG 22: over 200 °C · ISO VG 32: over 230 °C · ISO VG 46: over 230 °C · ISO VG 68: over 230 °C · ISO VG 100: over 220 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 15: −78 °C · ISO VG 22: −72 °C · ISO VG 32: −69 °C · ISO VG 46: −66 °C · ISO VG 68: −60 °C · ISO VG 100: −45 °C"
+   ]
+  ],
+  "Vickerlube FGS Fridgecom 68": [
+   [
+    "Viskositet 40 / 100 °C",
+    "68 / 10 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "140"
+   ],
+   [
+    "Flammepunkt",
+    "over 230 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−57 °C"
+   ]
+  ],
+  "Biogear XP": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 220: 220 / 27 mm²/s · ISO VG 320: 320 / 36 mm²/s · ISO VG 460: 460 / 49 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 220: 155 · ISO VG 320: 160 · ISO VG 460: 165"
+   ],
+   [
+    "Flammepunkt",
+    "over 200 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 220: −36 °C · ISO VG 320: −42 °C · ISO VG 460: −36 °C"
+   ]
+  ],
+  "Vickerlube FG Gear Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 220: 220 / 23 mm²/s · ISO VG 320: 320 / 29 mm²/s · ISO VG 460: 460 / 42 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 220: 127 · ISO VG 320: 135 · ISO VG 460: 144"
+   ],
+   [
+    "Flammepunkt",
+    "over 225 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 220: −18 °C · ISO VG 320: −30 °C · ISO VG 460: −24 °C"
+   ]
+  ],
+  "Vickerlube FGS Gear Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 150: 150 / 21 mm²/s · ISO VG 220: 220 / 26 mm²/s · ISO VG 320: 320 / 36 mm²/s · ISO VG 460: 460 / 48 mm²/s · ISO VG 680: 680 / 62 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 150: 156 · ISO VG 220: 158 · ISO VG 320: 160 · ISO VG 460: 160 · ISO VG 680: 160"
+   ],
+   [
+    "Flammepunkt",
+    "over 220 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 150: −45 °C · ISO VG 220: −42 °C · ISO VG 320: −42 °C · ISO VG 460: −39 °C · ISO VG 680: −33 °C"
+   ]
+  ],
+  "Vickerlube Syngear": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 220: 220 / 31,0 mm²/s · ISO VG 320: 320 / 40,3 mm²/s · ISO VG 460: 460 / 56,4 mm²/s · ISO VG 680: 680 / 77,9 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 220: 181 · ISO VG 320: 185 · ISO VG 460: 191 · ISO VG 680: 197"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 220: 242 °C · ISO VG 320: 238 °C · ISO VG 460: 234 °C · ISO VG 680: 243 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 220: −51 °C · ISO VG 320: −51 °C · ISO VG 460: −48 °C · ISO VG 680: −45 °C"
+   ]
+  ],
+  "Biogrease": [
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "EP2: 150 mm²/s"
+   ]
+  ],
+  "Vickerlube FG 3HDC Grease 2": [
+   [
+    "Fortykker",
+    "Uorganisk"
+   ],
+   [
+    "Baseolje",
+    "Medisinsk hvitolje"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Dryppunkt",
+    "over 270 °C"
+   ]
+  ],
+  "Vickerlube FG EP Grease": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "Baseolje",
+    "Medisinsk hvitolje"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "180 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "NLGI 00: over 200 °C · NLGI 1: over 210 °C · NLGI 2: over 260 °C"
+   ]
+  ],
+  "Vickerlube FG HLW Grease 2": [
+   [
+    "Fortykker",
+    "Kalsiumsulfonatkompleks"
+   ],
+   [
+    "Baseolje",
+    "Medisinsk hvitolje"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "220 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "over 280 °C"
+   ]
+  ],
+  "Vickerlube FGS EP Grease 2": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "Baseolje",
+    "Syntetisk (PAO)"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "330 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "over 250 °C"
+   ]
+  ],
+  "Vickerlube FGS HLW Grease 2": [
+   [
+    "Fortykker",
+    "Kalsiumsulfonatkompleks"
+   ],
+   [
+    "Baseolje",
+    "Syntetisk (PAO)"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "400 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "over 250 °C"
+   ]
+  ],
+  "Vickerlube FGS LT Grease 1": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "Baseolje",
+    "Syntetisk"
+   ],
+   [
+    "NLGI-klasse",
+    "1"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "42 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "over 260 °C"
+   ]
+  ],
+  "Vickerlube HD Grease EP2": [
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "175 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "over 250 °C"
+   ]
+  ],
+  "Vickerlube HV EP 1000-1.5": [
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "1000 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "256 °C"
+   ]
+  ],
+  "Vickerlube OGL 1860-0": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "1860 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "259 °C"
+   ]
+  ],
+  "Vickerlube FG Chain Oil 100": [
+   [
+    "Viskositet ved 40 °C",
+    "100 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "105"
+   ],
+   [
+    "Flammepunkt",
+    "260 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−15 °C"
+   ]
+  ],
+  "Vickerlube FGS Chain Oil": [
+   [
+    "Viskositet ved 40 °C",
+    "ISO VG 220: 220 mm²/s · ISO VG 320: 320 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 220 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 220: −42 °C · ISO VG 320: −39 °C"
+   ]
+  ],
+  "Vickerlube FGS HT Chain Oil": [
+   [
+    "Viskositet ved 40 °C",
+    "ISO VG 220: 220 mm²/s · ISO VG 320: 320 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "156"
+   ],
+   [
+    "Flammepunkt",
+    "over 285 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "under −21 °C"
+   ]
+  ],
+  "Vickerlube FGS LT Chain Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "15 / 3,65 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "129"
+   ],
+   [
+    "Flammepunkt",
+    "over 175 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "under −65 °C"
+   ]
+  ],
+  "Vickerlube FG WD Spray": [
+   [
+    "Baseolje",
+    "Medisinsk hvitolje"
+   ],
+   [
+    "Viskositetsindeks",
+    "116"
+   ]
+  ],
+  "Vickerlube FGS Chain Spray": [
+   [
+    "Viskositet ved 40 °C",
+    "220 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "156"
+   ],
+   [
+    "Flammepunkt",
+    "over 240 °C"
+   ]
+  ],
+  "Vickerlube FGS Grease Spray": [
+   [
+    "Fortykker",
+    "Kalsiumkompleks"
+   ],
+   [
+    "Baseolje",
+    "Syntetisk (PAO)"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ]
+  ],
+  "Vickerlube FGS SIL Spray": [
+   [
+    "Baseolje",
+    "Silikonolje"
+   ]
+  ],
+  "Vickerlube Bio WRL": [
+   [
+    "Viskositet ved 40 °C",
+    "51 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 200 °C"
+   ]
+  ],
+  "Vickerlube CPVI": [
+   [
+    "Flammepunkt",
+    "100 °C"
+   ]
+  ],
+  "Vickerlube HV WRL": [
+   [
+    "Viskositet ved 40 °C",
+    "198 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 232 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−5 °C"
+   ]
+  ],
+  "Vickerlube Soft Coat CPF": [
+   [
+    "Flammepunkt",
+    "over 100 °C"
+   ]
+  ],
+  "Vickerlube Bio Flushing Oil": [
+   [
+    "Viskositet ved 40 °C",
+    "40 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 200 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−10 °C"
+   ]
+  ],
+  "Vickerlube Bio WDF": [
+   [
+    "Flammepunkt",
+    "176 °C"
+   ]
+  ],
+  "Vickerlube FG 3H Divider Oil": [
+   [
+    "Viskositet ved 40 °C",
+    "35 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "232 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−21 °C"
+   ]
+  ],
+  "Vickerlube FG HTF 32": [
+   [
+    "Viskositet 40 / 100 °C",
+    "31 / 6 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 150 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−21 °C"
+   ]
+  ],
+  "Vickerlube FG Multi-Tak": [
+   [
+    "Fortykker",
+    "Uorganisk"
+   ],
+   [
+    "Baseolje",
+    "Syntetisk"
+   ]
+  ],
+  "Vickerlube FG Sugarsol": [
+   [
+    "Viskositet ved 40 °C",
+    "6 mm²/s"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
+   ]
+  ],
+  "Vickerlube FG Universal Oil 32": [
+   [
+    "Viskositet ved 40 °C",
+    "32 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "over 185 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "under −9 °C"
+   ]
+  ]
+ },
+ "rpi": {
+  "Alkalube™": [
+   [
+    "Viskositet 40 / 100 °C",
+    "32 / 5,9 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "130"
+   ],
+   [
+    "Flammepunkt",
+    "243 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−60 °C"
+   ]
+  ],
+  "Barrier Fluid FDA®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "22: 5,1 / 1,7 mm²/s · 34: 18,4 / 4,13 mm²/s · 56: 30 / 5,84 mm²/s · 78: 46,7 / 7,75 mm²/s · 910: 68 / 10,2 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "34: 129 · 56: 142 · 78: 134 · 910: 135"
+   ],
+   [
+    "Flammepunkt",
+    "22: 166 °C · 34: 229 °C · 56: 241 °C · 78: 263 °C · 910: 278 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "22: −90 °C · 34: −66 °C · 56: −60 °C · 78: −63 °C · 910: −54 °C"
+   ]
+  ],
+  "Barrier Fluid GT®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "22: 5,2 / 1,7 mm²/s · 34: 18,7 / 4,2 mm²/s · 56: 30,4 / 5,9 mm²/s · 78: 47,2 / 7,8 mm²/s · 910: 68,0 / 10,2 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "34: 128 · 56: 140 · 78: 133 · 910: 135"
+   ],
+   [
+    "Flammepunkt",
+    "22: 166 °C · 34: 229 °C · 56: 241 °C · 78: 263 °C · 910: 266 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "22: −90 °C · 34: −63 °C · 56: −63 °C · 78: −63 °C · 910: −60 °C"
+   ]
+  ],
+  "CAP 700/460": [
+   [
+    "Viskositet 40 / 100 °C",
+    "460 / 39 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "130"
+   ],
+   [
+    "Flammepunkt",
+    "212 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−42 °C"
+   ]
+  ],
+  "Clean & Flush™": [
+   [
+    "Viskositet 40 / 100 °C",
+    "46 / 6,3 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "79"
+   ],
+   [
+    "Flammepunkt",
+    "243 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−24 °C"
+   ]
+  ],
+  "CMT™ Transmission Fluid": [
+   [
+    "Viskositet 40 / 100 °C",
+    "SAE 30: 100 / 11,5 mm²/s · SAE 50: 188 / 18,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "SAE 30: 102 · SAE 50: 109"
+   ],
+   [
+    "Flammepunkt",
+    "SAE 30: 246 °C · SAE 50: 249 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "SAE 30: −39 °C · SAE 50: −30 °C"
+   ]
+  ],
+  "Coupling Grease": [
+   [
+    "Fortykker",
+    "Litiumkompleks"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "2995 / 112 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "228 °C"
+   ]
+  ],
+  "Crystal-Clear®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "100 / 14 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "142"
+   ],
+   [
+    "Flammepunkt",
+    "238 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−42 °C"
+   ]
+  ],
+  "Crystal-Pure®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 68 (1X): 68,9 / 10,2 mm²/s · ISO VG 100 (2X): 105 / 14,4 mm²/s · ISO VG 150 (40X): 150 / 18,4 mm²/s · ISO VG 320 (60X): 320 / 30,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 68 (1X): 135 · ISO VG 100 (2X): 140 · ISO VG 150 (40X): 138 · ISO VG 320 (60X): 131"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 68 (1X): 243 °C · ISO VG 100 (2X): 261 °C · ISO VG 150 (40X): 257 °C · ISO VG 320 (60X): 248 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 68 (1X): −60 °C · ISO VG 100 (2X): −57 °C · ISO VG 150 (40X): −54 °C · ISO VG 320 (60X): −45 °C"
+   ]
+  ],
+  "Exdura™ HD Engine Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "SAE 10W-30: 81 / 12,0 mm²/s · SAE 15W-40: 111 / 15,0 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "SAE 10W-30: 142 · SAE 15W-40: 140"
+   ],
+   [
+    "Flammepunkt",
+    "SAE 10W-30: 224 °C · SAE 15W-40: 230 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "SAE 10W-30: −36 °C · SAE 15W-40: −30 °C"
+   ]
+  ],
+  "Enduro-MP™ Grease": [
+   [
+    "Fortykker",
+    "Kalsiumsulfonatkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "136 / 10,9 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "338 °C"
+   ]
+  ],
+  "Escalator Chain Lube": [
+   [
+    "Viskositet 40 / 100 °C",
+    "46 / 7,6 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "132"
+   ],
+   [
+    "Flammepunkt",
+    "227 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−54 °C"
+   ]
+  ],
+  "Hy-Therm 707 Heat Transfer Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "32 / 6 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "136"
+   ],
+   [
+    "Flammepunkt",
+    "238 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−57 °C"
+   ]
+  ],
+  "Marine Hydraulic Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 15: 15 / 3,5 mm²/s · ISO VG 22: 22 / 4,4 mm²/s · ISO VG 32: 32 / 5,5 mm²/s · ISO VG 46: 46 / 6,95 mm²/s · ISO VG 68: 68 / 8,8 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 22: 109 · ISO VG 32: 108 · ISO VG 46: 107 · ISO VG 68: 102"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 15: 219 °C · ISO VG 22: 224 °C · ISO VG 32: 227 °C · ISO VG 46: 232 °C · ISO VG 68: 232 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 15: −54 °C · ISO VG 22: −48 °C · ISO VG 32: −45 °C · ISO VG 46: −42 °C · ISO VG 68: −36 °C"
+   ]
+  ],
+  "Max-Chain®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "5,2 / 1,7 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "104 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−54 °C"
+   ]
+  ],
+  "MaxFilm®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "7,6 / 2,2 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "101"
+   ],
+   [
+    "Flammepunkt",
+    "105 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−45 °C"
+   ]
+  ],
+  "Max-Tuff™": [
+   [
+    "Viskositet 40 / 100 °C",
+    "680 / 55 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "141"
+   ],
+   [
+    "Flammepunkt",
+    "236 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−36 °C"
+   ]
+  ],
+  "NGL-NS™": [
+   [
+    "Viskositet 40 / 100 °C",
+    "220 / 23,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "132"
+   ],
+   [
+    "Flammepunkt",
+    "188 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−48 °C"
+   ]
+  ],
+  "Paper Mill Grease": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "1.5"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "244 / 44 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "255 °C"
+   ]
+  ],
+  "Poly-Guard® FDA": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 15: 15 / 3,6 mm²/s · ISO VG 22: 22 / 4,6 mm²/s · ISO VG 32: 32 / 6,0 mm²/s · ISO VG 46: 46 / 7,5 mm²/s · ISO VG 68: 68 / 10,0 mm²/s · ISO VG 100: 100 / 13,2 mm²/s · ISO VG 150: 150 / 18,0 mm²/s · ISO VG 220: 220 / 23,2 mm²/s · ISO VG 320: 320 / 29,5 mm²/s · ISO VG 460: 460 / 38,5 mm²/s · ISO VG 680: 680 / 51,0 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 15: 120 · ISO VG 22: 127 · ISO VG 32: 136 · ISO VG 46: 130 · ISO VG 68: 131 · ISO VG 100: 130 · ISO VG 150: 131 · ISO VG 220: 130 · ISO VG 320: 126 · ISO VG 460: 128 · ISO VG 680: 130"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 15: 221 °C · ISO VG 22: 193 °C · ISO VG 32: 234 °C · ISO VG 46: 245 °C · ISO VG 68: 238 °C · ISO VG 100: 243 °C · ISO VG 150: 229 °C · ISO VG 220: 229 °C · ISO VG 320: 226 °C · ISO VG 460: 229 °C · ISO VG 680: 221 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 15: −66 °C · ISO VG 22: −63 °C · ISO VG 32: −57 °C · ISO VG 46: −63 °C · ISO VG 68: −60 °C · ISO VG 100: −57 °C · ISO VG 150: −54 °C · ISO VG 220: −48 °C · ISO VG 320: −48 °C · ISO VG 460: −42 °C · ISO VG 680: −36 °C"
+   ]
+  ],
+  "Quadrex®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "137,4 / 14,32 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "102"
+   ],
+   [
+    "Flammepunkt",
+    "255 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−33 °C"
+   ]
+  ],
+  "Syndraulic®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 32: 32 / 5,6 mm²/s · ISO VG 46: 46 / 6,9 mm²/s · ISO VG 68: 68 / 8,9 mm²/s · ISO VG 150: 150 / 15 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 32: 110 · ISO VG 46: 105 · ISO VG 68: 105 · ISO VG 150: 100"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 32: 219 °C · ISO VG 46: 224 °C · ISO VG 68: 227 °C · ISO VG 150: 232 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 32: −45 °C · ISO VG 46: −39 °C · ISO VG 68: −36 °C · ISO VG 150: −33 °C"
+   ]
+  ],
+  "Synergy®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 100: 100 / 12,3 mm²/s · ISO VG 150: 150 / 16,3 mm²/s · ISO VG 220: 220 / 21,3 mm²/s · ISO VG 320: 320 / 28 mm²/s · ISO VG 460: 460 / 35 mm²/s · ISO VG 680: 680 / 48 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 100: 115 · ISO VG 150: 115 · ISO VG 220: 115 · ISO VG 320: 118 · ISO VG 460: 115 · ISO VG 680: 120"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 100: 238 °C · ISO VG 150: 207 °C · ISO VG 220: 204 °C · ISO VG 320: 224 °C · ISO VG 460: 213 °C · ISO VG 680: 227 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 100: −51 °C · ISO VG 150: −39 °C · ISO VG 220: −39 °C · ISO VG 320: −36 °C · ISO VG 460: −33 °C · ISO VG 680: −33 °C"
+   ]
+  ],
+  "Synergy® Worm Gear": [
+   [
+    "Viskositet 40 / 100 °C",
+    "680: 680 / 49 mm²/s · 1000: 1000 / 66 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "680: 124 · 1000: 130"
+   ],
+   [
+    "Flammepunkt",
+    "680: 221 °C · 1000: 249 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "680: −39 °C · 1000: −33 °C"
+   ]
+  ],
+  "Synfilm®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 32: 32 / 5,8 mm²/s · ISO VG 46: 46 / 7,3 mm²/s · ISO VG 68: 68 / 9,6 mm²/s · ISO VG 100: 100 / 12,6 mm²/s · ISO VG 150: 150 / 16,4 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 32: 125 · ISO VG 46: 120 · ISO VG 68: 121 · ISO VG 100: 120 · ISO VG 150: 116"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 32: 221 °C · ISO VG 46: 252 °C · ISO VG 68: 235 °C · ISO VG 100: 252 °C · ISO VG 150: 260 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 32: −57 °C · ISO VG 46: −48 °C · ISO VG 68: −57 °C · ISO VG 100: −48 °C · ISO VG 150: −45 °C"
+   ]
+  ],
+  "Synfilm® GT": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 22: 22 / 4,55 mm²/s · ISO VG 32: 32 / 5,9 mm²/s · ISO VG 46: 46 / 7,55 mm²/s · ISO VG 68: 68 / 9,9 mm²/s · ISO VG 100: 100 / 13 mm²/s · ISO VG 150: 150 / 17,2 mm²/s · ISO VG 220: 220 / 22,7 mm²/s · ISO VG 320: 320 / 29,3 mm²/s · ISO VG 460: 460 / 38 mm²/s · ISO VG 680: 680 / 50 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 22: 123 · ISO VG 32: 130 · ISO VG 46: 130 · ISO VG 68: 128 · ISO VG 100: 127 · ISO VG 150: 125 · ISO VG 220: 126 · ISO VG 320: 125 · ISO VG 460: 126 · ISO VG 680: 127"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 22: 240 °C · ISO VG 32: 235 °C · ISO VG 46: 235 °C · ISO VG 68: 252 °C · ISO VG 100: 246 °C · ISO VG 150: 241 °C · ISO VG 220: 229 °C · ISO VG 320: 229 °C · ISO VG 460: 235 °C · ISO VG 680: 235 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 22: −63 °C · ISO VG 32: −60 °C · ISO VG 46: −57 °C · ISO VG 68: −60 °C · ISO VG 100: −60 °C · ISO VG 150: −54 °C · ISO VG 220: −45 °C · ISO VG 320: −45 °C · ISO VG 460: −42 °C · ISO VG 680: −36 °C"
+   ]
+  ],
+  "Synfilm® GT Wind Gear 320": [
+   [
+    "Viskositet 40 / 100 °C",
+    "320,0 / 29,3 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "125"
+   ],
+   [
+    "Flammepunkt",
+    "229 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−45 °C"
+   ]
+  ],
+  "Synfilm® NGL": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 46: 46 / 7,8 mm²/s · ISO VG 100: 100 / 13,2 mm²/s · ISO VG 150: 150 / 17,2 mm²/s · ISO VG 220: 220 / 22,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 46: 140 · ISO VG 100: 130 · ISO VG 150: 125 · ISO VG 220: 125"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 46: 235 °C · ISO VG 100: 243 °C · ISO VG 150: 260 °C · ISO VG 220: 260 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 46: −63 °C · ISO VG 100: −57 °C · ISO VG 150: −54 °C · ISO VG 220: −48 °C"
+   ]
+  ],
+  "Synfilm® Recip": [
+   [
+    "Viskositet ved 100 °C",
+    "ISO VG 100: 9,5 mm²/s · ISO VG 150: 12,7 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 100: 60 · ISO VG 150: 65"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 100: 252 °C · ISO VG 150: 257 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−39 °C"
+   ]
+  ],
+  "Thermasil T-100": [
+   [
+    "Fortykker",
+    "Silikagel"
+   ],
+   [
+    "NLGI-klasse",
+    "0"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "4866 / 154 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "293 °C"
+   ]
+  ],
+  "Thermax™ 680 Grease": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "628 / 46,3 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "272 °C"
+   ]
+  ],
+  "Thermyl-Glyde®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 220: 220 / 24 mm²/s · ISO VG 320: 320 / 31 mm²/s · ISO VG 460: 460 / 40 mm²/s · ISO VG 680: 680 / 54 mm²/s · ISO VG 1000: 1000 / 71 mm²/s · ISO VG 1500: 1500 / 96 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 220: 135 · ISO VG 320: 135 · ISO VG 460: 135 · ISO VG 680: 138 · ISO VG 1000: 140 · ISO VG 1500: 140"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 220: 230 °C · ISO VG 320: 233 °C · ISO VG 460: 233 °C · ISO VG 680: 224 °C · ISO VG 1000: 223 °C · ISO VG 1500: 230 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 220: −66 °C · ISO VG 320: −45 °C · ISO VG 460: −45 °C · ISO VG 680: −42 °C · ISO VG 1000: −36 °C · ISO VG 1500: −36 °C"
+   ]
+  ],
+  "Thermyl-Glyde® Worm Gear": [
+   [
+    "Viskositet 40 / 100 °C",
+    "460: 460 / 38 mm²/s · 680: 680 / 51 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "460: 125 · 680: 130"
+   ],
+   [
+    "Flammepunkt",
+    "460: 252 °C · 680: 249 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−42 °C"
+   ]
+  ],
+  "Thermyl-Tuff®": [
+   [
+    "Viskositet 40 / 100 °C",
+    "200: 10 000 / 380 mm²/s · 300: 15 000 / 530 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "200: 170 · 300: 185"
+   ],
+   [
+    "Flammepunkt",
+    "200: 216 °C · 300: 210 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "200: −15 °C · 300: −6 °C"
+   ]
+  ],
+  "Tuff Coat™ M": [
+   [
+    "Fortykker",
+    "Silikagel"
+   ],
+   [
+    "NLGI-klasse",
+    "1.5"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "2000 / 105 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "261 °C"
+   ]
+  ],
+  "Ultra-Performance™ Grease": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "180 / 16,2 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "93"
+   ],
+   [
+    "Dryppunkt",
+    "NLGI 1: 261 °C · NLGI 2: 274 °C"
+   ]
+  ],
+  "Uni-Temp™": [
+   [
+    "Viskositet 40 / 100 °C",
+    "56,7 / 8,7 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "128"
+   ],
+   [
+    "Flammepunkt",
+    "258 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−54 °C"
+   ]
+  ],
+  "VP Preservative Oil": [
+   [
+    "Viskositet ved 40 °C",
+    "20,8 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "204 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
+   ]
+  ],
+  "Wire Rope Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "460 / 33 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "105"
+   ],
+   [
+    "Flammepunkt",
+    "207 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−36 °C"
+   ]
+  ]
+ },
+ "biomax": {
+  "BioMax™ Gear EAL": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 100: 100 / 15 mm²/s · ISO VG 150: 150 / 21,5 mm²/s · ISO VG 220: 220 / 27,5 mm²/s · ISO VG 320: 320 / 36 mm²/s · ISO VG 460: 460 / 47 mm²/s · ISO VG 680: 680 / 64 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 100: 157 · ISO VG 150: 160 · ISO VG 220: 160 · ISO VG 320: 160 · ISO VG 460: 160 · ISO VG 680: 165"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 100: 224 °C · ISO VG 150: 242 °C · ISO VG 220: 243 °C · ISO VG 320: 254 °C · ISO VG 460: 260 °C · ISO VG 680: 267 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 100: −39 °C · ISO VG 150: −39 °C · ISO VG 220: −36 °C · ISO VG 320: −36 °C · ISO VG 460: −36 °C · ISO VG 680: −30 °C"
+   ]
+  ],
+  "BioMax™ Hydraulic EAL": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 22: 22 / 4,75 mm²/s · ISO VG 32: 32 / 6,25 mm²/s · ISO VG 46: 46 / 8,25 mm²/s · ISO VG 68: 68 / 11,3 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "ISO VG 22: 140 · ISO VG 32: 150 · ISO VG 46: 155 · ISO VG 68: 160"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 22: 246 °C · ISO VG 32: 233 °C · ISO VG 46: 233 °C · ISO VG 68: 231 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "ISO VG 22: −45 °C · ISO VG 32: −39 °C · ISO VG 46: −39 °C · ISO VG 68: −39 °C"
+   ]
+  ],
+  "BioMax™ Multi-Purpose EP Grease": [
+   [
+    "Fortykker",
+    "Kalsiumsulfonat"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "103 / 16,4 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "173"
+   ],
+   [
+    "Dryppunkt",
+    "over 300 °C"
+   ]
+  ],
+  "BioMax™ Stern Tube EAL": [
+   [
+    "Viskositet 40 / 100 °C",
+    "ISO VG 100: 100 / 15,2 mm²/s · ISO VG 150: 150 / 20,6 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "160"
+   ],
+   [
+    "Flammepunkt",
+    "ISO VG 100: 263 °C · ISO VG 150: 267 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−39 °C"
+   ]
+  ]
+ }
+}
