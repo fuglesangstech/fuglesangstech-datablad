@@ -103,6 +103,11 @@ for navn,blad in grp.items():
     if len(alle)==1: cols=[('',cols[0][1])]
     r=rows(cols,any('nlgi' in c or 'fortykker' in c or 'drop' in c for _,c in cols),len(alle)>1 and dekket<len(alle))
     if r: res['le'][navn]=r
+# Rader lest for hånd (manuelt.json) erstatter de automatiske for samme produkt
+MAN=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'manuelt.json')))
+for lev_,d_ in MAN.items():
+    if lev_.startswith('_'): continue
+    for navn_,rader_ in d_.items(): res.setdefault(lev_,{})[navn_]=rader_
 ut={'oppdatert':__import__('datetime').date.today().isoformat(),'kilde':'Hentet fra produsentenes produktdatablad (PDS) i dette repoet med verktoy/tekniske-data/build.py. Nøkkel: leverandør → produktnavn slik det står på /produkter. Rader: [etikett, verdi].'}
 ut.update(res)
 json.dump(ut,open(R+'tekniske-data.json','w'),ensure_ascii=False,indent=1)

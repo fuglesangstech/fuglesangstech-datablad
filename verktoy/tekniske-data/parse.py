@@ -32,18 +32,19 @@ def parse_le(path):
     """LE-produktblad: én tabelldel per rad med produktnumre; innen en del gjelder første forekomst av hver rad.
     Noen blad bryter raden over flere linjer (etikett – verdier – ASTM-metode); verdilinjen kobles da til etiketten over."""
     t=subprocess.run(['pdftotext','-layout',path,'-'],capture_output=True,text=True).stdout
-    segs=[[None,{}]]; vent=None
+    segs=[[None,{}]]; vent=[]
     NR=r'^\d{3,4}[A-Z]?(/\d{3,4})?\*?$'
     for line in t.split('\n'):
         if not line.strip(): continue
         cells=[c.strip() for c in re.split(r'\s{2,}',line.strip()) if c.strip()]
         if vent and all(re.match(r'^[<>≥≤]?\s*[-−]?[\d.,]+( ?\([^)]*\))?$|^[-–—]+$',c) for c in cells):
-            if vent not in segs[-1][1]: segs[-1][1][vent]=cells
-            vent=None; continue
+            k=vent.pop(0)   # etiketter uten verdi på linjen får verdilinjene under, i samme rekkefølge
+            if k not in segs[-1][1]: segs[-1][1][k]=cells
+            continue
         if cells and all(re.match(NR,x) for x in cells) and len(line)-len(line.lstrip())>12:
-            segs.append([cells,{}]); vent=None; continue
+            segs.append([cells,{}]); vent=[]; continue
         if len(cells)>=2 and re.match(r'^(Performance Requirements|Typical (Properties|Characteristics)|Properties|Product)$',cells[0],re.I) and all(re.match(NR,x) for x in cells[1:]):
-            segs.append([cells[1:],{}]); vent=None; continue
+            segs.append([cells[1:],{}]); vent=[]; continue
         lab=cells[0]; vals=[v for v in cells[1:] if not METH.match(v)]
         lab2=re.sub(r',?\s*(cSt,?\s*)?ASTM ?D[- ]?\d+\w*.*$','',lab).strip().rstrip(',')
         lab2=re.sub(r'\s*°C \(°F\)|\s*\(°C\)|\s*\(cSt\)|,?\s*cSt$','',lab2).strip().rstrip(',')
@@ -51,12 +52,12 @@ def parse_le(path):
         for rx,key in ROWS:
             if re.match(rx,lab2,re.I): hit=key; break
         if hit in (None,'hdr','isosae'):
-            if not re.match(r'^ASTM',lab): vent=None
+            if not re.match(r'^ASTM',lab): vent=[]
             continue
         if vals:
             if hit not in segs[-1][1]: segs[-1][1][hit]=vals
-            vent=None
-        else: vent=hit
+            vent=[]
+        else: vent.append(hit)
     return [x for x in segs if x[1]]
 if __name__=='__main__':
     for f in sys.argv[1:]:

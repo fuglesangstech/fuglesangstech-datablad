@@ -1444,8 +1444,20 @@
   ],
   "Monolec Ultra® Syn Heavy Duty Engine Oil": [
    [
+    "Viskositet 40 / 100 °C",
+    "95,19 / 15,18 mm²/s"
+   ],
+   [
     "Viskositetsindeks",
     "165"
+   ],
+   [
+    "Flammepunkt",
+    "219 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−42 °C"
    ]
   ],
   "Ultra RDE Oil": [
@@ -1553,6 +1565,14 @@
    ]
   ],
   "Almasol® Worm Gear Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "460: 460 / 33,0 mm²/s · 680: 680 / 44,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "460: 105 · 680: 110"
+   ],
    [
     "Flammepunkt",
     "285 °C"
@@ -1701,7 +1721,19 @@
   "Pyroshield® Syn Open Gear Grease": [
    [
     "Fortykker",
-    "Bentone"
+    "Bentonittleire (Bentone)"
+   ],
+   [
+    "NLGI-klasse",
+    "5182: 2 · 5180: 0 ved påføring, 2 i drift"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "26 180 / 690 mm²/s (5180: i drift)"
+   ],
+   [
+    "Dryppunkt",
+    "Ingen (fettet smelter ikke)"
    ],
    [
     "Flammepunkt",
@@ -1791,7 +1823,15 @@
    ],
    [
     "Viskositetsindeks",
-    "≥100"
+    "minst 100"
+   ],
+   [
+    "Flammepunkt",
+    "230 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
    ]
   ],
   "Monolec® Power Fluid": [
@@ -1883,7 +1923,15 @@
   "Monolec® Centrifugal Compressor Oil": [
    [
     "Viskositetsindeks",
-    "100"
+    "minst 100"
+   ],
+   [
+    "Flammepunkt",
+    "222 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−36 °C"
    ]
   ],
   "Monolec® R & O Compressor / Turbine Oil": [
@@ -1942,8 +1990,16 @@
   ],
   "Flush Oil": [
    [
-    "Viskositet ved 40 °C",
-    "5,15 mm²/s"
+    "Viskositet 40 / 100 °C",
+    "30,0 / 5,15 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "99"
+   ],
+   [
+    "Flammepunkt",
+    "228 °C"
    ],
    [
     "Stivnepunkt",
@@ -1988,11 +2044,27 @@
   ],
   "Monolec® Rock Drill Lubricant": [
    [
-    "Viskositet ved 100 °C",
-    "11,33 mm²/s"
+    "Viskositet 40 / 100 °C",
+    "98,72 / 11,33 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "101"
+   ],
+   [
+    "Flammepunkt",
+    "229 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−27 °C"
    ]
   ],
   "Monolec® Spindle Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "2,31 / 1,02 mm²/s"
+   ],
    [
     "Flammepunkt",
     "101 °C"
@@ -2118,8 +2190,20 @@
   ],
   "Almaplex® Ultra-Syn Lubricant": [
    [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "1299: 2 · 1298: 1 · 1297: 0 · 1295: 000"
+   ],
+   [
     "Baseoljens viskositet ved 40 °C",
     "460 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "1299 og 1298: 273 °C"
    ],
    [
     "Flammepunkt",
@@ -2150,6 +2234,14 @@
   ],
   "Almatek® General Purpose Lubricant": [
    [
+    "Fortykker",
+    "Litium"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ],
+   [
     "Baseoljens viskositet 40 / 100 °C",
     "144 / 11,7 mm²/s"
    ],
@@ -2160,28 +2252,64 @@
   ],
   "Monocal® GP Grease": [
    [
+    "Fortykker",
+    "Kalsiumsulfonatkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "1499: 2 · 1498: 1"
+   ],
+   [
+    "Baseoljens viskositet ved 40 °C",
+    "220 mm²/s"
+   ],
+   [
     "Dryppunkt",
     "316 °C"
+   ],
+   [
+    "Flammepunkt",
+    "over 260 °C"
    ]
   ],
   "Monolec® Extend EM Grease": [
    [
+    "Fortykker",
+    "Polyurea"
+   ],
+   [
     "NLGI-klasse",
     "2"
    ],
    [
-    "Baseoljens viskositet ved 40 °C",
-    "100 mm²/s"
+    "Baseoljens viskositet 40 / 100 °C",
+    "100 / 11,2 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "280 °C"
+   ],
+   [
+    "Brukstemperatur",
+    "−23 °C til +204 °C"
    ]
   ],
   "Monolec® Multiplex Lubricant": [
    [
+    "Fortykker",
+    "Litiumkompleks"
+   ],
+   [
     "NLGI-klasse",
     "2"
    ],
    [
-    "Baseoljens viskositet ved 40 °C",
-    "129,4 mm²/s"
+    "Baseoljens viskositet 40 / 100 °C",
+    "129,4 / 12,00 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "266 °C"
    ]
   ],
   "Synolec® Lubricant": [
@@ -2210,8 +2338,8 @@
   ],
   "Almasol® Smokeless Chain Lubricant": [
    [
-    "Viskositet 40 / 100 °C",
-    "266 / 109 mm²/s"
+    "Flammepunkt",
+    "327 °C"
    ]
   ],
   "Earthwise™ EAL Wire Rope Grease": [
@@ -2271,11 +2399,11 @@
   "Wirelife® Almasol® Coating Lubricant": [
    [
     "Flammepunkt",
-    "60 °C"
+    "60 °C (ved påføring)"
    ],
    [
     "Stivnepunkt",
-    "9 °C"
+    "9 °C (ved påføring)"
    ]
   ],
   "Wirelife® Low Tox® Penetrating Lubricant": [
@@ -2295,7 +2423,11 @@
   "Wirelife® Monolec® Penetrating Lubricant": [
    [
     "Viskositet 40 / 100 °C",
-    "210,7 / 15,51 mm²/s"
+    "210,7 / 15,51 mm²/s (44,76 mm²/s ved 40 °C ved påføring)"
+   ],
+   [
+    "Flammepunkt",
+    "96 °C ved påføring (spray: −20 °C)"
    ],
    [
     "Stivnepunkt",
@@ -2458,8 +2590,16 @@
   ],
   "Monolex® Penetrating Oil and Lubricant": [
    [
+    "Viskositet ved 40 °C",
+    "2,22 mm²/s (spray: 1,81 mm²/s)"
+   ],
+   [
     "Flammepunkt",
-    "71 °C"
+    "71 °C (spray: 49 °C)"
+   ],
+   [
+    "Stivnepunkt",
+    "−39 °C"
    ]
   ],
   "Thermic™ Heat Transfer System Cleaner": [
@@ -2474,6 +2614,246 @@
    [
     "Stivnepunkt",
     "−33 °C"
+   ]
+  ],
+  "Almaplex® Industrial Lubricant": [
+   [
+    "Fortykker",
+    "Aluminiumkompleks"
+   ],
+   [
+    "NLGI-klasse",
+    "1275: 2 · 1274: 1½"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "210 / 17,5 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "89"
+   ],
+   [
+    "Dryppunkt",
+    "232 °C"
+   ],
+   [
+    "Flammepunkt",
+    "249 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
+   ]
+  ],
+  "Almasol® High Temperature Lubricant": [
+   [
+    "Fortykker",
+    "Uorganisk"
+   ],
+   [
+    "NLGI-klasse",
+    "1250: 2½ · 1251: 1"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "495 / 30,9 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "Ingen (fettet smelter ikke)"
+   ]
+  ],
+  "Almasol® High Temperature Chain Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "82,00 / 14,30 mm²/s"
+   ],
+   [
+    "Flammepunkt",
+    "263 °C"
+   ]
+  ],
+  "H1 Quinplex® High Temperature Lubricant": [
+   [
+    "Fortykker",
+    "Leire"
+   ],
+   [
+    "NLGI-klasse",
+    "1½"
+   ],
+   [
+    "Baseoljens viskositet 40 / 100 °C",
+    "495 / 34,0 mm²/s"
+   ],
+   [
+    "Dryppunkt",
+    "Ingen (fettet smelter ikke)"
+   ]
+  ],
+  "H1 Quinplex® Penetrating Oil & Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "100,0 / 11,2 mm²/s (uten fortynner)"
+   ],
+   [
+    "Viskositetsindeks",
+    "97 uten fortynner, 110 med fortynner"
+   ],
+   [
+    "Flammepunkt",
+    "131 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
+   ]
+  ],
+  "H1 Quinplex® Penetrating Oil & Lubricant (spray)": [
+   [
+    "Viskositet 40 / 100 °C",
+    "100,0 / 11,2 mm²/s (uten fortynner)"
+   ],
+   [
+    "Viskositetsindeks",
+    "97 uten fortynner, 122 med fortynner"
+   ],
+   [
+    "Flammepunkt",
+    "131 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "−18 °C"
+   ]
+  ],
+  "H1 Quinplex® White Gear Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "4090: 217,3 / 19,32 mm²/s · 4140: 459,0 / 29,70 mm²/s · 4250: 682,0 / 44,65 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "4140: 90"
+   ],
+   [
+    "Flammepunkt",
+    "4090: 201 °C · 4140: 200 °C · 4250: 220 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "4090: −15 °C · 4140: −15 °C · 4250: −12 °C"
+   ]
+  ],
+  "Almasol® Dry Film Lubricant": [
+   [
+    "Brukstemperatur",
+    "−73 °C til +343 °C"
+   ],
+   [
+    "Flammepunkt",
+    "−20 °C (spray)"
+   ]
+  ],
+  "Pyroshield® Syn Hvy Open Gear Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "28 980 / 880,0 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "190"
+   ],
+   [
+    "Flammepunkt",
+    "196 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "12 °C"
+   ]
+  ],
+  "Pyroshield® Syn XHvy Open Gear Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "36 070 / 1 104 mm²/s uten fortynner (6 000 mm²/s ved 40 °C med fortynner)"
+   ],
+   [
+    "Viskositetsindeks",
+    "190 (uten fortynner)"
+   ],
+   [
+    "Flammepunkt",
+    "196 °C uten fortynner, 112 °C med fortynner"
+   ],
+   [
+    "Stivnepunkt",
+    "0 °C"
+   ]
+  ],
+  "Monolec® Way Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "6312: 72,0 / 9,50 mm²/s · 6315: 226,0 / 20,20 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "6312: 109 · 6315: 95"
+   ],
+   [
+    "Flammepunkt",
+    "6312: 234 °C · 6315: 227 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "6312: −21 °C · 6315: −18 °C"
+   ]
+  ],
+  "Syntemp® Synthetic Lubricant": [
+   [
+    "Fortykker",
+    "Silika"
+   ],
+   [
+    "NLGI-klasse",
+    "2"
+   ]
+  ],
+  "Wirelife® Almasol® Syn Coating Lubricant": [
+   [
+    "Viskositet 40 / 100 °C",
+    "36 070 / 1 104 mm²/s uten fortynner (6 000 mm²/s ved 40 °C med fortynner)"
+   ],
+   [
+    "Viskositetsindeks",
+    "minst 190"
+   ],
+   [
+    "Flammepunkt",
+    "112 °C (med fortynner)"
+   ],
+   [
+    "Stivnepunkt",
+    "0 °C (med fortynner)"
+   ]
+  ],
+  "H1 White Utility Oil": [
+   [
+    "Viskositet 40 / 100 °C",
+    "4201: 18,0 / 3,60 mm²/s · 4204: 42,2 / 6,50 mm²/s"
+   ],
+   [
+    "Viskositetsindeks",
+    "4204: 105"
+   ],
+   [
+    "Flammepunkt",
+    "4201: 160 °C · 4204: 229 °C"
+   ],
+   [
+    "Stivnepunkt",
+    "4201: −40 °C · 4204: −18 °C"
    ]
   ]
  }
