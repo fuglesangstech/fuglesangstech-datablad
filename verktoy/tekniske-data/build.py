@@ -2,9 +2,9 @@
 Kjør: python3 verktoy/tekniske-data/build.py  (krever pdftotext). Se gjennom utskriften før commit – tall skal aldri rettes for hånd uten å sjekke databladet."""
 import json,re,sys,collections
 import os
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from parse import parse
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from parse import parse, parse_le
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')+'/'
-TR={'aluminium complex':'Aluminiumkompleks','aluminum complex':'Aluminiumkompleks','pao synthetic':'Syntetisk (PAO)','pharmaceutical white oil':'Medisinsk hvitolje','inorganic':'Uorganisk','calcium sulfonate complex':'Kalsiumsulfonatkompleks','calcium sulphonate complex':'Kalsiumsulfonatkompleks','calcium sulfonate':'Kalsiumsulfonat','silica gel':'Silikagel','synthetic oil':'Syntetisk','synthetic':'Syntetisk','silicone oil':'Silikonolje','lithium complex':'Litiumkompleks','calcium complex':'Kalsiumkompleks'}
+TR={'aluminium complex':'Aluminiumkompleks','aluminum complex':'Aluminiumkompleks','pao synthetic':'Syntetisk (PAO)','pharmaceutical white oil':'Medisinsk hvitolje','inorganic':'Uorganisk','calcium sulfonate complex':'Kalsiumsulfonatkompleks','calcium sulphonate complex':'Kalsiumsulfonatkompleks','calcium sulfonate':'Kalsiumsulfonat','silica gel':'Silikagel','synthetic oil':'Syntetisk','synthetic':'Syntetisk','silicone oil':'Silikonolje','lithium complex':'Litiumkompleks','calcium complex':'Kalsiumkompleks','aluminum':'Aluminium','calcium':'Kalsium','fumed silica':'Pyrogen silika','bentonite clay':'Bentonittleire','lithium':'Litium'}
 unk=collections.Counter()
 def tr(v):
     k=v.lower().strip()
@@ -12,9 +12,13 @@ def tr(v):
     unk[v]+=1; return v
 def num(v): return re.sub(r'^(\d{1,3}),(\d{3})$',r'\1 \2',v).replace('.',',') if re.match(r'^\d{1,3},\d{3}$',v) else v.replace('.',',')
 def temp(v):
-    m=re.match(r'^\s*([<>]?)\s*([-−]?\d+)',v)
+    m=re.match(r'^\s*([<>≥≤]?)\s*([-−]?\d+)',v)
     if not m: return None
-    return {'':'','>':'over ','<':'under '}[m.group(1)]+m.group(2).replace('-','−')+' °C'
+    f=re.search(r'\(\s*[<>≥≤]?\s*([-−]?\d+)\s*\)',v)
+    if f:
+        c_=int(m.group(2).replace('−','-'))*9/5+32; f_=int(f.group(1).replace('−','-'))
+        if abs(c_-f_)>3 and abs(abs(c_)-abs(f_))>3: return None   # °C og °F stemmer ikke: raden brukes ikke
+    return {'':'','>':'over ','<':'under ','≥':'minst ','≤':'høyst '}[m.group(1)]+m.group(2).replace('-','−')+' °C'
 def rows(cols,grease=False,alltid=False):
     if not cols: return []
     out=[]; grease=grease or any('nlgi' in c or 'fortykker' in c for _,c in cols)
@@ -68,6 +72,37 @@ for p in json.load(open(R+'rpi/produkter.json'))['produkter']:
     if c is None: prob.append((p['navn'],x[2],h,{a:len(b) for a,b in o.items()})); continue
     r=rows(c,p.get('kategori') in ('Industrifett','Fett'))
     if r: res[p.get('serie','rpi')][p['navn']]=r
+# Lubrication Engineers: produktbladene («Product Info») har én kolonne per produktnummer.
+# data/le-rader.json: [produktnummer, navn, …, produktblad] fra LD på /le-katalog (hentes av hent-le.py).
+res['le']={}
+LD=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'le-rader.json')))
+grp=collections.OrderedDict()
+for koder,navn,a_,b_,fly in LD:
+    if fly: grp.setdefault(navn,collections.OrderedDict()).setdefault(fly,[]).extend(k for k in koder.split() if re.match(r'^[0-9A-Z]+$',k))
+for navn,blad in grp.items():
+    alle=[k for ks in blad.values() for k in ks]; cols=[]; feil=None
+    for fly,koder in blad.items():
+        f=R+'le/datablad/pds/'+fly
+        if not os.path.exists(f): feil='mangler fil'; continue
+        for h,o in parse_le(f):
+            if h is None:
+                if len(koder)==1: cols.append((koder[0],{k:v[0] for k,v in o.items() if len(v)==1}))
+                else: feil=('uten nummerrad',{k:len(v) for k,v in o.items()})
+            else:
+                for i,hn in enumerate(h):
+                    nr=[x for x in hn.rstrip('*').split('/') if x in koder]
+                    lab=' / '.join(hn.rstrip('*').split('/'))
+                    if nr and not any(c[0]==lab for c in cols): cols.append((lab,{k:v[i] for k,v in o.items() if len(v)==len(h)}))   # bare rader med én verdi per produktnummer
+    REN=re.compile(r'^[<>≥≤]?\s*[-−]?\d[\d.,]*( ?\([<>≥≤]?\s*[-−]?\d[\d.,]*\))?$')
+    cols=[(l,{k:v for k,v in c.items() if k in ('fortykker','baseolje','nlgi') or REN.match(v)}) for l,c in cols]
+    # «Aluminum», «Calcium» og «Lithium» alene kan være en brutt linje («… Complex» på neste linje): brukes ikke
+    cols=[(l,{k:v for k,v in c.items() if not (k=='fortykker' and v.strip().lower() in ('aluminum','aluminium','calcium','lithium'))}) for l,c in cols]
+    cols=[c for c in cols if c[1]]
+    if not cols: prob.append((navn,list(blad),feil or 'ingen kolonner',alle)); continue
+    dekket=sum(len(c[0].split(' / ')) for c in cols)
+    if len(alle)==1: cols=[('',cols[0][1])]
+    r=rows(cols,any('nlgi' in c or 'fortykker' in c or 'drop' in c for _,c in cols),len(alle)>1 and dekket<len(alle))
+    if r: res['le'][navn]=r
 ut={'oppdatert':__import__('datetime').date.today().isoformat(),'kilde':'Hentet fra produsentenes produktdatablad (PDS) i dette repoet med verktoy/tekniske-data/build.py. Nøkkel: leverandør → produktnavn slik det står på /produkter. Rader: [etikett, verdi].'}
 ut.update(res)
 json.dump(ut,open(R+'tekniske-data.json','w'),ensure_ascii=False,indent=1)
