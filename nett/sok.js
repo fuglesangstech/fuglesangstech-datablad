@@ -500,11 +500,17 @@
       // Ett steg per verdi: listen tegnes på nytt etter hvert klikk, så avkrysningsboksen hentes på nytt hver gang.
       function boks(k, v) { return [].find.call(document.querySelectorAll('input[data-k="' + k + '"]'), function (i) { return i.value === v; }); }
       function kryss(k, v) { var cb = boks(k, v); if (cb && !cb.checked) cb.click(); }
+      // Kategorinavn som er slått sammen eller byttet i /produkter: katalogen oversetter gamle navn i lenker (FTKatalog.katAlias)
+      function alias(k, v) { try { var f = k === 'kat' && window.FTKatalog && window.FTKatalog.katAlias; return f ? f(v) || [] : []; } catch (e) { return []; } }
       want.f.forEach(function (kv) {
         steps.push(function () {
           if (boks(kv[0], kv[1])) return kryss(kv[0], kv[1]);
-          var rest = kv[1].split(',').map(function (v) { return v.trim(); });
-          (function neste(i) { if (i >= rest.length) return; kryss(kv[0], rest[i]); setTimeout(function () { neste(i + 1); }, 60); })(0);
+          var rest = [];
+          (alias(kv[0], kv[1]).length ? [kv[1]] : kv[1].split(',').map(function (v) { return v.trim(); })).forEach(function (v) {
+            var al = boks(kv[0], v) ? [] : alias(kv[0], v);
+            if (al.length) al.forEach(function (x) { rest.push(x); }); else rest.push([kv[0], v]);
+          });
+          (function neste(i) { if (i >= rest.length) return; kryss(rest[i][0], rest[i][1]); setTimeout(function () { neste(i + 1); }, 60); })(0);
         });
       });
       if (want.q) steps.push(function () { var q = document.getElementById('ft-q'); if (q && q.value !== want.q) { q.value = want.q; q.dispatchEvent(new Event('input', { bubbles: true })); } });
