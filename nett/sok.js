@@ -501,7 +501,7 @@
       function boks(k, v) { return [].find.call(document.querySelectorAll('input[data-k="' + k + '"]'), function (i) { return i.value === v; }); }
       function kryss(k, v) { var cb = boks(k, v); if (cb && !cb.checked) cb.click(); }
       // Kategorinavn som er slått sammen eller byttet i /produkter: katalogen oversetter gamle navn i lenker (FTKatalog.katAlias)
-      function alias(k, v) { try { var f = k === 'kat' && window.FTKatalog && window.FTKatalog.katAlias; return f ? f(v) || [] : []; } catch (e) { return []; } }
+      function alias(k, v) { try { var f = (k === 'kat' || k === 'grp') && window.FTKatalog && window.FTKatalog.katAlias; return f ? f(v, k) || [] : []; } catch (e) { return []; } }
       want.f.forEach(function (kv) {
         steps.push(function () {
           if (boks(kv[0], kv[1])) return kryss(kv[0], kv[1]);
