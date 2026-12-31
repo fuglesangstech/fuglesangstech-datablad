@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   if (window.__ftSK) return; window.__ftSK = 1;
-  var VERSJON = '2026-12-07';
+  var VERSJON = '2026-12-31';
   var GH = 'https://datablad.fuglesangstech.no/';
   var KEY = 'ft-stoffkartotek-v1', TKEY = 'ft-tilbudsliste-v1', NAVY = '#052b69';
   var JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
@@ -29,7 +29,14 @@
   function norm(s) { return String(s || '').toLowerCase().replace(/[®™]/g, '').replace(/[‐–—−]/g, '-').replace(/\s+/g, ' ').trim(); }
   function flat(s) { return norm(s).replace(/[^a-z0-9æøå³]/g, ''); }
   function url(p) { return /^https?:/.test(p) ? p : GH + p.split('/').map(encodeURIComponent).join('/'); }
-  function key(r) { return r.lev + '|' + r.name; }
+  /* Nøkkel for et produkt i listen: leverandør|navn. Har flere produktnumre samme navn (f.eks. Duolec Industrial Gear Oil 1302–1610),
+     legges produktnummeret til (leverandør|navn|nr), ellers ville ett kryss valgt alle variantene. DUP fylles i init(). */
+  var DUP = {}, BYNAVN = {};
+  function navnKey(r) { return r.lev + '|' + r.name; }
+  function key(r) { var k = navnKey(r); return DUP[k] && r.nr ? k + '|' + r.nr : k; }
+  function vis(r) { return r.name + (DUP[navnKey(r)] && r.nr ? ' ' + r.nr : ''); }
+  /* eldre lister og delte lenker (før 2026-12-31) har leverandør|navn også for slike serier – de betydde alle variantene */
+  function utvid(k) { return BYNAVN[k] && DUP[k] ? BYNAVN[k].map(key) : [k]; }
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function idag() { return new Date().toISOString().slice(0, 10); }
@@ -165,8 +172,7 @@
     var idx = {};
     function add(nr, lev, navn) {
       nr = flat(nr); if (!nr || nr.length < 3) return;
-      var r = BYKEY[lev + '|' + navn]; if (!r) return;
-      (idx[nr] = idx[nr] || []).indexOf(r) < 0 && idx[nr].push(r);
+      (BYNAVN[lev + '|' + navn] || []).forEach(function (r) { (idx[nr] = idx[nr] || []).indexOf(r) < 0 && idx[nr].push(r); });
     }
     function get(p) { return fetch(GH + p, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
     return Promise.all([get('utb/produkter.json'), get('perma/produkter.json'), get('vickers/produkter.json')]).then(function (a) {
@@ -225,7 +231,7 @@
       if (!cb) {
         td.classList.add('ftsk-td');
         var l = document.createElement('label'); l.className = 'ftsk-cb'; l.title = 'Ta med i stoffkartoteket';
-        l.innerHTML = '<input type="checkbox" aria-label="Ta med ' + esc(r.name) + ' (' + esc(r.lev) + ') i stoffkartoteket"><i></i>';
+        l.innerHTML = '<input type="checkbox" aria-label="Ta med ' + esc(vis(r)) + ' (' + esc(r.lev) + ') i stoffkartoteket"><i></i>';
         td.insertBefore(l, td.firstChild);
         cb = l.querySelector('input');
         cb.addEventListener('click', function (e) {
@@ -363,7 +369,7 @@
         });
         save(); refresh();
         var h = '';
-        if (ok.length) h += '<h3>Lagt til (' + ok.length + ')</h3><ul>' + ok.map(function (o) { return '<li><b>' + esc(o.l) + '</b> → ' + o.r.map(function (r) { return esc(r.name) + ' <small>(' + esc(r.lev) + ')</small>'; }).join(', ') + '</li>'; }).join('') + '</ul>';
+        if (ok.length) h += '<h3>Lagt til (' + ok.length + ')</h3><ul>' + ok.map(function (o) { return '<li><b>' + esc(o.l) + '</b> → ' + o.r.map(function (r) { return esc(vis(r)) + ' <small>(' + esc(r.lev) + ')</small>'; }).join(', ') + '</li>'; }).join('') + '</ul>';
         if (flere.length) h += '<h3>Flere mulige – velg riktig (' + flere.length + ')</h3><ul>' + flere.map(function (o, i) { return '<li><b>' + esc(o.l) + '</b>' + (o.n > o.r.length ? ' <small>(' + o.n + ' treff, viser ' + o.r.length + ')</small>' : '') + '<div class="alt">' + o.r.map(function (r, j) { return '<button type="button" data-f="' + i + '" data-j="' + j + '"' + (VALGT[key(r)] ? ' class="ok"' : '') + '>' + esc(r.name) + ' · ' + esc(r.lev) + '</button>'; }).join('') + '</div></li>'; }).join('') + '</ul>';
         if (ingen.length) h += '<h3 class="miss">Fant ikke (' + ingen.length + ')</h3><ul>' + ingen.map(function (l) { return '<li class="miss">' + esc(l) + '</li>'; }).join('') + '</ul><p class="ftsk-msg">Prøv produktnavnet i stedet, eller <a href="/kontakt-oss">spør oss</a> om databladet.</p>';
         res.innerHTML = h;
@@ -425,7 +431,7 @@
       return '<div class="ftsk-grp"><h3>' + esc(l) + '</h3>' + v.filter(function (r) { return r.lev === l; }).map(function (r) {
         var sds = r.sds.length ? r.sds.map(function (d) { return d[1]; }).join(', ') : 'ingen';
         var mk = ''; docsAv(r).some(function (dd) { mk = nyMerke(dd[1][2]); return mk && mk.indexOf('Ny versjon') > -1; });
-        return '<div class="ftsk-it"><div class="n">' + esc(r.name) + mk + '<small>SDS: ' + esc(sds) + (r.pds.length ? ' · PDS: ' + r.pds.length : '') + '</small></div><button type="button" class="rm" data-k="' + esc(key(r)) + '" aria-label="Fjern ' + esc(r.name) + '">' + ICON.x + '</button></div>';
+        return '<div class="ftsk-it"><div class="n">' + esc(vis(r)) + mk + '<small>SDS: ' + esc(sds) + (r.pds.length ? ' · PDS: ' + r.pds.length : '') + '</small></div><button type="button" class="rm" data-k="' + esc(key(r)) + '" aria-label="Fjern ' + esc(r.name) + '">' + ICON.x + '</button></div>';
       }).join('') + '</div>';
     }).join('') : '<p class="ftsk-empty">Listen er tom. Kryss av produkter i tabellen, eller bruk «Lim inn liste».</p>';
     if (v.length && e) body = '<p class="lead">Sist lastet ned ' + esc(datoNo(sel.lastet)) + '. ' + (e.alle.length ? [e.endret.length ? e.endret.length + ' datablad i ny versjon' : '', e.nye.length ? e.nye.length + ' som ikke er lastet ned ennå' : ''].filter(Boolean).join(' og ') + '.' : 'Ingen nye versjoner registrert siden da. Vi sjekker databladene mot leverandørene hver måned.') + '</p>' + body;
@@ -490,12 +496,13 @@
     var data; try { data = JSON.parse(unb64(m[1])); } catch (e) { data = null; }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (!data || !Array.isArray(data.k)) { toast('Lenken til stoffkartoteket kunne ikke leses'); return true; }
-    var rows = data.k.map(function (k) { return BYKEY[k]; }).filter(Boolean), borte = data.k.length - rows.length;
+    var ks = []; data.k.forEach(function (k) { utvid(k).forEach(function (x) { if (ks.indexOf(x) < 0) ks.push(x); }); });
+    var rows = ks.map(function (k) { return BYKEY[k]; }).filter(Boolean), borte = ks.length - rows.length;
     if (!rows.length) { toast('Fant ingen av produktene fra lenken'); return true; }
     var mine = valgte().length;
     var d = dialog('Åpne delt stoffkartotek',
       '<p class="lead">Lenken inneholder ' + rows.length + (rows.length === 1 ? ' produkt' : ' produkter') + (data.f ? ' for «' + esc(data.f) + '»' : '') + '.' + (borte ? ' ' + borte + ' finnes ikke lenger i oversikten.' : '') + '</p>' +
-      '<div class="ftsk-res"><ul>' + rows.slice(0, 40).map(function (r) { return '<li>' + esc(r.name) + ' <small>(' + esc(r.lev) + ')</small></li>'; }).join('') + (rows.length > 40 ? '<li><small>… og ' + (rows.length - 40) + ' til</small></li>' : '') + '</ul></div>',
+      '<div class="ftsk-res"><ul>' + rows.slice(0, 40).map(function (r) { return '<li>' + esc(vis(r)) + ' <small>(' + esc(r.lev) + ')</small></li>'; }).join('') + (rows.length > 40 ? '<li><small>… og ' + (rows.length - 40) + ' til</small></li>' : '') + '</ul></div>',
       '<span class="sp"></span><button type="button" class="ftsk-b" data-c="1">Avbryt</button>' +
       (mine ? '<button type="button" class="ftsk-b" id="ftsk-lt">Legg til i min liste (' + mine + ')</button><button type="button" class="ftsk-b p" id="ftsk-bu">Bytt ut min liste</button>' : '<button type="button" class="ftsk-b p" id="ftsk-bu">Bruk listen</button>'));
     d.querySelector('[data-c]').addEventListener('click', lukk);
@@ -803,7 +810,11 @@
     if (bar) return;
     DB = window.ftDatablad; if (!DB) return;
     R = DB.rader;
+    var ant = {}; R.forEach(function (r) { var k = navnKey(r); ant[k] = (ant[k] || 0) + 1; (BYNAVN[k] = BYNAVN[k] || []).push(r); });
+    Object.keys(ant).forEach(function (k) { if (ant[k] > 1) DUP[k] = 1; });
     R.forEach(function (r) { BYKEY[key(r)] = r; r.hayFlat = r.hayFlat || flat(r.hay); });
+    // lister lagret før 2026-12-31: leverandør|navn for en serie gjøres om til alle variantene (det kunden faktisk hadde valgt)
+    Object.keys(VALGT).forEach(function (k) { if (!BYKEY[k] && DUP[k]) { delete VALGT[k]; utvid(k).forEach(function (x) { VALGT[x] = 1; }); } });
     var s = document.createElement('style'); s.id = 'ftsk-css'; s.textContent = CSS; document.head.appendChild(s);
     // fjern valg som ikke lenger finnes
     Object.keys(VALGT).forEach(function (k) { if (!BYKEY[k]) delete VALGT[k]; }); save();
