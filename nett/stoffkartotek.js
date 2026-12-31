@@ -18,7 +18,7 @@
 (function () {
   'use strict';
   if (window.__ftSK) return; window.__ftSK = 1;
-  var VERSJON = '2026-12-31';
+  var VERSJON = '2026-12-31b';
   var GH = 'https://datablad.fuglesangstech.no/';
   var KEY = 'ft-stoffkartotek-v1', TKEY = 'ft-tilbudsliste-v1', NAVY = '#052b69';
   var JSZIP = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
@@ -39,6 +39,7 @@
   function utvid(k) { return BYNAVN[k] && DUP[k] ? BYNAVN[k].map(key) : [k]; }
   function lsGet(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function sprak(l) { return l === 'NO' ? 'Norsk' : l === 'EN' ? 'Engelsk' : l === 'DA' ? 'Dansk' : l === 'SV' ? 'Svensk' : (l || ''); }
   function idag() { return new Date().toISOString().slice(0, 10); }
   function datoNo(iso) { var d = String(iso || '').split('-'); return d.length === 3 ? d[2] + '.' + d[1] + '.' + d[0] : iso; }
   function filnavn(s) { return String(s).replace(/[\\\/:*?"<>|]+/g, '-').replace(/\s+/g, ' ').trim().slice(0, 120); }
@@ -204,8 +205,12 @@
     var v = VNR[f] || VNR[flat(linje)];
     if (v) return { treff: v, hvordan: 'varenummer' };
     if (VNR['#' + f]) return { treff: VNR['#' + f], hvordan: 'produktnummer' };
+    // LEs varekoder har emballasjen bak produktnummeret (1605-DR, 1605-PL, 4025-CSC12) – slå opp på nummeret foran
+    var kode = /^(?:le[\s-]*)?([a-z0-9]{3,})-[a-z0-9]{1,6}$/.exec(q.replace(/\s+/g, ''));
+    if (kode && VNR['#' + kode[1]]) return { treff: VNR['#' + kode[1]], hvordan: 'produktnummer' };
     var eksakt = R.filter(function (r) { return flat(r.name) === f; });
-    if (eksakt.length) return { treff: eksakt };
+    if (eksakt.length === 1) return { treff: eksakt };
+    if (eksakt.length > 1) return { flere: eksakt.slice(0, 16), antall: eksakt.length };   // samme navn, flere produktnumre – kunden velger
     var ord = q.split(/\s+/).filter(Boolean);
     // «5w30» skal finne «5W-30», men «synlub» skal ikke finne «Ultra-Syn Lubricant»
     var hit = R.filter(function (r) { return ord.every(function (w) { return r.hay.indexOf(w) > -1 || (/\d/.test(w) && r.hayFlat.indexOf(flat(w)) > -1); }); });
@@ -213,7 +218,7 @@
     if (hit.length > 1) {
       var start = hit.filter(function (r) { return flat(r.name).indexOf(f) === 0; });
       if (start.length === 1) return { treff: start };
-      return { flere: hit.slice(0, 8), antall: hit.length };
+      return { flere: hit.slice(0, 12), antall: hit.length };
     }
     return { treff: [] };
   }
@@ -370,7 +375,7 @@
         save(); refresh();
         var h = '';
         if (ok.length) h += '<h3>Lagt til (' + ok.length + ')</h3><ul>' + ok.map(function (o) { return '<li><b>' + esc(o.l) + '</b> → ' + o.r.map(function (r) { return esc(vis(r)) + ' <small>(' + esc(r.lev) + ')</small>'; }).join(', ') + '</li>'; }).join('') + '</ul>';
-        if (flere.length) h += '<h3>Flere mulige – velg riktig (' + flere.length + ')</h3><ul>' + flere.map(function (o, i) { return '<li><b>' + esc(o.l) + '</b>' + (o.n > o.r.length ? ' <small>(' + o.n + ' treff, viser ' + o.r.length + ')</small>' : '') + '<div class="alt">' + o.r.map(function (r, j) { return '<button type="button" data-f="' + i + '" data-j="' + j + '"' + (VALGT[key(r)] ? ' class="ok"' : '') + '>' + esc(r.name) + ' · ' + esc(r.lev) + '</button>'; }).join('') + '</div></li>'; }).join('') + '</ul>';
+        if (flere.length) h += '<h3>Flere mulige – velg riktig (' + flere.length + ')</h3><ul>' + flere.map(function (o, i) { return '<li><b>' + esc(o.l) + '</b>' + (o.n > o.r.length ? ' <small>(' + o.n + ' treff, viser ' + o.r.length + ')</small>' : '') + '<div class="alt">' + o.r.map(function (r, j) { return '<button type="button" data-f="' + i + '" data-j="' + j + '"' + (VALGT[key(r)] ? ' class="ok"' : '') + '>' + esc(vis(r)) + ' · ' + esc(r.lev) + '</button>'; }).join('') + '</div></li>'; }).join('') + '</ul>';
         if (ingen.length) h += '<h3 class="miss">Fant ikke (' + ingen.length + ')</h3><ul>' + ingen.map(function (l) { return '<li class="miss">' + esc(l) + '</li>'; }).join('') + '</ul><p class="ftsk-msg">Prøv produktnavnet i stedet, eller <a href="/kontakt-oss">spør oss</a> om databladet.</p>';
         res.innerHTML = h;
         res.onclick = function (e) {
@@ -404,9 +409,13 @@
         var hits = [];
         if (it.varenr && VNR[flat(it.varenr)]) hits = VNR[flat(it.varenr)];
         if (!hits.length && it.nr) hits = levR.filter(function (r) { return r.nr && r.nr.split(' / ').some(function (n) { return flat(n) === flat(it.nr); }); });
+        // Vickers-variantene har variantnavnet i nr-feltet («Ecosure EAF 46»), og raden i oversikten heter det samme
+        if (!hits.length && it.nr) hits = levR.filter(function (r) { return flat(r.name) === flat(it.nr); });
         if (!hits.length) {
           var q = norm((it.navn || '') + ' ' + (it.variant || '')), f = flat(q);
           hits = levR.filter(function (r) { return flat(r.name) === f; });
+          // varianten kan være noe annet enn en del av navnet (bredde, farge, emballasje) – prøv navnet alene
+          if (!hits.length && it.variant) { var fn = flat(norm(it.navn || '')); hits = levR.filter(function (r) { return flat(r.name) === fn; }); }
           if (!hits.length) {
             var ord = q.split(/\s+/).filter(function (w) { return w.length > 1; });
             hits = levR.filter(function (r) { return ord.every(function (w) { return r.hay.indexOf(w) > -1; }); });
@@ -441,7 +450,7 @@
       '<label><input type="checkbox" class="ftsk-fmt" data-f="xlsx"' + (sel.fmt.xlsx ? ' checked' : '') + '><span>Excel (.xlsx) – anbefalt<small>Redigerbar oversikt med lenker til filene. Her kan dere også føre opp SDS fra andre leverandører.</small></span></label>' +
       '<label><input type="checkbox" class="ftsk-fmt" data-f="pdf"' + (sel.fmt.pdf ? ' checked' : '') + '><span>PDF<small>Til utskrift og perm.</small></span></label>' +
       '<label><input type="checkbox" class="ftsk-fmt" data-f="csv"' + (sel.fmt.csv ? ' checked' : '') + '><span>CSV<small>For import i stoffkartotek-systemer.</small></span></label>' +
-      '<label style="display:block">Firma eller avdeling <small style="display:inline">(valgfritt – vises på innholdsfortegnelsen)</small><input type="text" id="ftsk-firma" value="' + esc(sel.firma || '') + '" autocomplete="organization"></label>' +
+      '<label style="display:block">Firma eller avdeling <small style="display:inline">(valgfritt – vises på oversikten)</small><input type="text" id="ftsk-firma" value="' + esc(sel.firma || '') + '" autocomplete="organization"></label>' +
       '</div><div id="ftsk-p" hidden><div class="ftsk-prog"><i></i></div><div class="ftsk-msg" id="ftsk-pm"></div></div>';
     var harEndr = e && e.alle.length;
     var d = dialog('Mitt stoffkartotek (' + v.length + ')', body,
@@ -560,10 +569,10 @@
         if (!medToc) return null;
         pm.textContent = 'Lager oversikten …';
         return sdsDatoer().then(function (dt) {
-          if (F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader));
+          if (F.csv) zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.csv', csv(rader));
           var xl = F.xlsx ? xlsx(rader, !!BARE, dt).then(function (bytes) { zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.xlsx', bytes); })
-            .catch(function (e) { if (window.console) console.warn('Stoffkartotek: Excel-oversikten feilet', e); if (!F.csv) zip.file('Innholdsfortegnelse.csv', csv(rader)); }) : null;
-          var pd = F.pdf && harPdf && window.PDFLib ? tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Innholdsfortegnelse.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); }) : null;
+            .catch(function (e) { if (window.console) console.warn('Stoffkartotek: Excel-oversikten feilet', e); if (!F.csv) zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.csv', csv(rader)); }) : null;
+          var pd = F.pdf && harPdf && window.PDFLib ? tocPdf(rader, !!BARE).then(function (bytes) { zip.file('Stoffkartotek - oversikt' + (BARE ? ' (endringer)' : '') + '.pdf', bytes); }).catch(function (e) { if (window.console) console.warn('Stoffkartotek: PDF-innholdsfortegnelsen feilet', e); }) : null;
           return Promise.all([xl, pd]);
         });
       }).then(function () {
@@ -580,7 +589,7 @@
         bar.style.width = '100%';
         var feil = jobs.filter(function (j) { return !j.ok; });
         pm.innerHTML = 'Ferdig: <b>' + esc(navn) + '</b> (' + (blob.size / 1048576).toFixed(1).replace('.', ',') + ' MB, ' + (jobs.length - feil.length) + ' datablad).' +
-          (feil.length ? '<br><span class="err">' + feil.length + ' datablad kunne ikke hentes – de står i innholdsfortegnelsen med lenke.</span>' : '');
+          (feil.length ? '<br><span class="err">' + feil.length + ' datablad kunne ikke hentes – de står i oversikten med lenke.</span>' : '');
         if (feil.length) pm.querySelector('.err').className = 'ftsk-msg err';
         btn.disabled = false; d.__busy = false; btn.querySelector('span').textContent = 'Last ned på nytt';
         try { if (window.gtag) window.gtag('event', 'stoffkartotek_nedlasting', { produkter: v.length, filer: jobs.length }); } catch (e) {}
@@ -596,7 +605,7 @@
     var q = function (s) { s = String(s == null ? '' : s); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
     var lines = [['Produkt', 'Produktnr.', 'Leverandør', 'Dokument', 'Variant', 'Språk', 'Fil i ZIP', 'Nettadresse', 'SDS-dato'].join(';')];
     rader.forEach(function (x) {
-      lines.push([x.r.name, x.r.nr, x.r.lev, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', x.label && x.label !== x.type ? x.label : '', x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', x.job && x.job.ok ? x.job.fil : (x.status === 'mangler' ? 'Ingen SDS her – spør oss' : 'Kunne ikke hentes'), x.job ? url(x.job.path) : '', x.type === 'SDS' && x.job && SDSD && SDSD[x.job.path] && SDSD[x.job.path].dato ? datoNo(SDSD[x.job.path].dato) : ''].map(q).join(';'));
+      lines.push([x.r.name, x.r.nr, x.r.lev, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', x.label && x.label !== x.type ? x.label : '', sprak(x.lang), x.job && x.job.ok ? x.job.fil : (x.status === 'mangler' ? 'Ingen SDS her – spør oss' : 'Kunne ikke hentes'), x.job ? url(x.job.path) : '', x.type === 'SDS' && x.job && SDSD && SDSD[x.job.path] && SDSD[x.job.path].dato ? datoNo(SDSD[x.job.path].dato) : ''].map(q).join(';'));
     });
     return '﻿' + lines.join('\r\n') + '\r\n';
   }
@@ -642,7 +651,7 @@
       c.push(str('A' + r, x.r.name, 5), str('B' + r, x.r.nr || '', 5), str('C' + r, x.r.lev, 5),
         str('D' + r, x.type === 'SDS' ? 'Sikkerhetsdatablad' : 'Produktdatablad', 5),
         str('E' + r, x.label && x.label !== x.type ? x.label : '', 5),
-        str('F' + r, x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '', 5));
+        str('F' + r, sprak(x.lang), 5));
       if (ok) c.push(lnk('G' + r, x.job.fil, x.job.fil.replace(/^[^\/]+\//, ''), 6));
       else c.push(str('G' + r, x.status === 'mangler' ? 'Ingen SDS hos oss – spør oss' : 'Kunne ikke hentes – bruk nettadressen', 10));
       c.push(web ? lnk('H' + r, web, 'Åpne på nett', 6) : str('H' + r, '', 5));
@@ -658,7 +667,7 @@
       '<sheetFormatPr defaultRowHeight="15"/><cols>' + BRE.map(function (w, i) { return '<col min="' + (i + 1) + '" max="' + (i + 1) + '" width="' + w + '" customWidth="1"/>'; }).join('') + '</cols>' +
       '<sheetData>' + rows.join('') + '</sheetData>' +
       '<dataValidations count="2"><dataValidation type="list" allowBlank="1" showErrorMessage="1" sqref="D' + (H0 + 1) + ':D2000"><formula1>"Sikkerhetsdatablad,Produktdatablad"</formula1></dataValidation>' +
-      '<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="F' + (H0 + 1) + ':F2000"><formula1>"Norsk,Engelsk,Annet"</formula1></dataValidation></dataValidations>' +
+      '<dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="F' + (H0 + 1) + ':F2000"><formula1>"Norsk,Engelsk,Dansk,Svensk,Annet"</formula1></dataValidation></dataValidations>' +
       '<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/>' +
       '<tableParts count="1"><tablePart r:id="rId1"/></tableParts></worksheet>';
     var table = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<table xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" id="1" name="Stoffkartotek" displayName="Stoffkartotek" ref="' + ref + '" totalsRowShown="0"><autoFilter ref="' + ref + '"/>' +
@@ -779,7 +788,7 @@
           var prods = {}; rader.forEach(function (x) { prods[key(x.r)] = 1; });
           text(Object.keys(prods).length + ' produkter · ' + rader.filter(function (x) { return x.job; }).length + ' dokumenter · ' + Object.keys(n).length + ' leverandører', M, y, 10, F, navy); y -= 14;
           text(bareEndr ? 'Bare datablad som er nye eller i ny versjon siden forrige nedlasting. Bytt ut de gamle i kartoteket.' : 'Sjekk at dere har siste versjon minst én gang i året – last ned på nytt fra samme side.', M, y, 9, F, grey); y -= 24;
-        } else { text('Stoffkartotek – innholdsfortegnelse (forts.)', M, y - 4, 10, B, navy); y -= 22; }
+        } else { text('Stoffkartotek – oversikt (forts.)', M, y - 4, 10, B, navy); y -= 22; }
         head();
       }
       nyside(true);
@@ -793,7 +802,7 @@
         var prod = (x.r.nr && x.r.name.indexOf(x.r.nr) !== 0 ? x.r.nr + ' ' : '') + x.r.name + (x.label && x.label !== x.type ? ' (' + x.label + ')' : '');
         text(prod, COLS[0][0], y, 9, F, null, COLS[0][1]);
         text(x.type, COLS[1][0], y, 9, F, null, COLS[1][1]);
-        text(x.lang === 'NO' ? 'Norsk' : x.lang === 'EN' ? 'Engelsk' : '-', COLS[2][0], y, 9, F, null, COLS[2][1]);
+        text(sprak(x.lang) || '-', COLS[2][0], y, 9, F, null, COLS[2][1]);
         var st = x.status === 'mangler' ? 'Ingen SDS i oversikten – spør oss ved behov' : x.job.ok ? x.job.fil.replace(/^[^\/]+\//, '') : 'Kunne ikke hentes – se nettsiden';
         text(st, COLS[3][0], y, 8, F, x.job && !x.job.ok ? red : grey, COLS[3][1]);
         y -= 5; page.drawLine({ start: { x: M, y: y }, end: { x: W - M, y: y }, thickness: 0.4, color: line }); y -= 11;

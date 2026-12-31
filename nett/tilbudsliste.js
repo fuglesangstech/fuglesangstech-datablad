@@ -34,7 +34,9 @@
   function keyOf(x) {
     var lev = norm(x.lev); lev = LEV[lev] || lev;
     var id = norm(x.varenr) || norm(x.nr);
-    return [lev, id || norm(x.navn), id ? '' : norm(x.variant), norm(x.emb), norm(x.fett)].join('|');
+    // Varenummer peker på én bestemt vare. Produktnummer alene kan dekke flere varianter (f.eks. 800 GoldEnd Tape i fire bredder),
+    // så varianten er med i nøkkelen når varenummer mangler – ellers ble variantene slått sammen til én linje.
+    return [lev, id || norm(x.navn), norm(x.varenr) ? '' : norm(x.variant), norm(x.emb), norm(x.fett)].join('|');
   }
   // Slår sammen linjer med samme nøkkel (også lister lagret før denne regelen kom)
   function merge(a) {
