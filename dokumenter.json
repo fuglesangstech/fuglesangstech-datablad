@@ -1,5 +1,5 @@
 {
- "oppdatert": "2026-12-02",
+ "oppdatert": "2027-01-01",
  "merknad": "Bygges hver måned av verktoy/utvalg.js (regler der, egne tillegg i dokumenter-egne.json). Lenker, ikke kopier.",
  "dokumenter": [
   {
@@ -857,6 +857,27 @@
   },
   {
    "lev": "Royal Purple Industrial",
+   "navn": "What Is Synerlec? A Plain-English Guide to Royal Purple Industrial Additive Technology",
+   "sprak": "EN",
+   "url": "https://www.royalpurpleind.com/resources/what-is-synerlec-a-plain-english-guide-to-royal-purple-industrial-additive-technology/",
+   "type": "teknisk"
+  },
+  {
+   "lev": "Royal Purple Industrial",
+   "navn": "Turbine Oil Varnish: Why It Forms and How to Test for Varnish Potential (MPC)",
+   "sprak": "EN",
+   "url": "https://www.royalpurpleind.com/resources/turbine-oil-varnish-why-it-forms-and-how-to-test-for-varnish-potential-mpc/",
+   "type": "teknisk"
+  },
+  {
+   "lev": "Royal Purple Industrial",
+   "navn": "How the Right Lubricant Can Save 1 to 3 Percent in Energy Use: The Friction-to-Efficiency Math",
+   "sprak": "EN",
+   "url": "https://www.royalpurpleind.com/resources/how-the-right-lubricant-can-save-1-to-3-percent-in-energy-use-the-friction-to-efficiency-math/",
+   "type": "teknisk"
+  },
+  {
+   "lev": "Royal Purple Industrial",
    "navn": "Syntetisk eller mineralsk smøremiddel – en teknisk sammenligning",
    "sprak": "EN",
    "url": "https://www.royalpurpleind.com/resources/synthetic-vs-mineral-lubricants/",
@@ -910,15 +931,6 @@
   },
   {
    "lev": "Fuglesangs Tech",
-   "navn": "Overhaling av drivsystem for grindrenser ved vannkraftverk",
-   "sprak": "NO",
-   "url": "https://www.fuglesangstech.no/artikkel-overhaling-av-drivsystemet-til-en-grindrenser",
-   "type": "case",
-   "egen": true,
-   "produkter": "[Ee]co[Ss]ure HSE"
-  },
-  {
-   "lev": "Fuglesangs Tech",
    "navn": "Bakterievekst i hydraulikksystemer",
    "sprak": "NO",
    "url": "https://www.fuglesangstech.no/artikler/bakterievekst-i-hydraulikksystemer",
@@ -939,6 +951,15 @@
    "type": "brosjyre",
    "egen": true,
    "produkter": "^perma STAR"
+  },
+  {
+   "lev": "Fuglesangs Tech",
+   "navn": "Overhaling av drivsystem for grindrenser ved vannkraftverk",
+   "sprak": "NO",
+   "url": "https://www.fuglesangstech.no/artikkel-overhaling-av-drivsystemet-til-en-grindrenser",
+   "type": "case",
+   "egen": true,
+   "produkter": "[Ee]co[Ss]ure HSE"
   }
  ],
  "sett": [
@@ -1075,6 +1096,7 @@
   "https://vickers-oil.com/wp-content/uploads/2025/08/NSF-VICKERLUBE-FGS-HLW-GREASE-2.pdf",
   "https://vickers-oil.com/wp-content/uploads/2026/02/A4_Lubricants-Greases_v10_web.pdf",
   "https://vickers-oil.com/wp-content/uploads/2026/08/CARMENE.pdf",
+  "https://www.fuglesangstech.no/artikkel-overhaling-av-drivsystemet-til-en-grindrenser",
   "https://www.fuglesangstech.no/artikler/bakterievekst-i-hydraulikksystemer",
   "https://www.fuglesangstech.no/artikler/stoffkartotek-sikkerhetsdatablad",
   "https://www.perma-tec.com/_Resources/Persistent/0/0/9/3/0093eb0334fdb70074b657a87e01b6d829d79b3a/Installation_Guide_perma_STAR_VARIO_en.pdf",
@@ -1131,8 +1153,11 @@
   "https://www.perma-tec.com/_Resources/Persistent/f/b/6/f/fb6fdcdb4b0ca9f8a51d44f0cdf07c5363f34086/221220_perma_Quick_Start_Guide_PRO_MP-6_en.pdf",
   "https://www.perma-tec.com/_Resources/Persistent/f/e/8/2/fe8236b3ac955841e7fabb11962080d7d93bfb93/Application_flyer_perma_Electric_motors_en_111969.pdf",
   "https://www.royalpurpleind.com/resources/barrier-fluid-vs-buffer-fluid-getting-dual-mechanical-seal-support-right/",
+  "https://www.royalpurpleind.com/resources/how-the-right-lubricant-can-save-1-to-3-percent-in-energy-use-the-friction-to-efficiency-math/",
   "https://www.royalpurpleind.com/resources/reading-a-product-data-sheet/",
   "https://www.royalpurpleind.com/resources/synthetic-vs-mineral-lubricants/",
+  "https://www.royalpurpleind.com/resources/turbine-oil-varnish-why-it-forms-and-how-to-test-for-varnish-potential-mpc/",
+  "https://www.royalpurpleind.com/resources/what-is-synerlec-a-plain-english-guide-to-royal-purple-industrial-additive-technology/",
   "https://www.royalpurpleind.com/resources/what-total-cost-of-ownership-really-means-for-industrial-lubricants/",
   "https://www.royalpurpleind.com/wp-content/uploads/pdf/Certifications/EU%20EcoLabel%20Certification.pdf",
   "https://www.royalpurpleind.com/wp-content/uploads/pdf/Certifications/Halal%20Certification%20-%20BioMax%20EAL%20MP%20EP%20Grease.pdf",
